@@ -302,7 +302,7 @@ export default function HoneycombGrid({
             }
 
             const { i } = cell;
-            // Each photo's thin outline matches its caption box's color
+            // Photo outlines are white; each caption box (and its line + dot) picks a palette color
             const ring = fillerTint(i, seed);
             const vars = {
               ...pos,
@@ -313,7 +313,7 @@ export default function HoneycombGrid({
               "--ix": mobileIntro.photos[introOrder(i)]?.ix,
               "--iy": mobileIntro.photos[introOrder(i)]?.iy,
               "--tile": tint(i),
-              "--ring": ring,
+              "--ring": "#ffffff",
             } as CSSProperties;
             const isActive = active === i ? "is-active" : "";
             // Captions stay open once the scroll has reached their photo, and close again above it

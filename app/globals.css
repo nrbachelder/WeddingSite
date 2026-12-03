@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  /* page background: deep green (was the soft off-white #f1ebe0 with #111 text) */
-  --paper: #1f3b2d;
-  /* main text is cream so it pops against the green; text on the light palette tiles stays black */
+  /* page background: deep teal (#1D6363) */
+  --paper: #1d6363;
+  /* main text is cream so it pops against the teal; text on the light palette tiles stays black */
   --ink: #f3ede2;
   --muted: #f3ede2;
   --line: #3a2a32;

@@ -46,5 +46,5 @@ next-env.d.ts
 /images_of_us
 /inspo_site_images
 /inspo_sites.txt
-/website_photo_and_caption.docx
+/*.docx
 __pycache__/

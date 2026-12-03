@@ -1,17 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { newestFirst, tintFor, type Moment } from "@/lib/timeline";
 import HoneycombGrid from "./HoneycombGrid";
 import Lightbox from "./Lightbox";
 
 export default function Honeycomb({ moments: source }: { moments: Moment[] }) {
   const [open, setOpen] = useState<number | null>(null);
-  // The timeline runs oldest to newest (indices below refer to this order); the intro honeycomb
-  // still opens with the newest photo first
-  const moments = useMemo(() => newestFirst(source).reverse(), [source]);
-  const introOrder = useCallback((i: number) => moments.length - 1 - i, [moments.length]);
+  // Both the intro honeycomb and the scrolling timeline run newest to oldest
+  const moments = useMemo(() => newestFirst(source), [source]);
 
   return (
     <>
@@ -19,11 +17,10 @@ export default function Honeycomb({ moments: source }: { moments: Moment[] }) {
         count={moments.length}
         target={215}
         timeline
-        introOrder={introOrder}
         renderCaption={(i) => (
           <>
             {moments[i].date && <span className="text-[0.62rem] uppercase tracking-[0.18em]">{moments[i].date}</span>}
-            <span className="font-serif text-base leading-tight italic">{moments[i].title}</span>
+            <span className="text-sm leading-snug uppercase tracking-[0.2em]">{moments[i].title}</span>
           </>
         )}
         tint={(i) => tintFor(i + 3)}

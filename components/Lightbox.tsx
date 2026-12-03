@@ -51,8 +51,8 @@ export default function Lightbox({ moments, index, onChange, onClose }: Props) {
         </div>
         <div className="px-6 py-5 sm:px-8">
           <p className="text-xs uppercase tracking-[0.2em] text-ink">{m.date}</p>
-          <h2 className="mt-1 font-serif text-3xl italic text-ink">{m.title}</h2>
-          <p className="mt-2 font-serif text-lg leading-relaxed text-ink">{m.caption}</p>
+          <h2 className="mt-1 text-xl uppercase tracking-[0.2em] text-ink">{m.title}</h2>
+          <p className="mt-2 leading-relaxed text-ink">{m.caption}</p>
           <div className="mt-4 flex items-center justify-between text-sm tracking-[0.2em] text-muted">
             <button onClick={prev} className="hover:text-ink">← PREV</button>
             <span>
