@@ -3,7 +3,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { hapticTick } from "@/lib/haptics";
 import { buildLayout, introLayout, mobileIntroLayout, windingLayout } from "@/lib/honeycomb";
-import { fillerTint } from "@/lib/timeline";
 
 // Desktop: scroll distance that advances the zoom by one tile while the grid is pinned
 const SCROLL_PER_TILE = 70;
@@ -302,8 +301,6 @@ export default function HoneycombGrid({
             }
 
             const { i } = cell;
-            // Photo outlines are white; each caption box (and its line + dot) picks a palette color
-            const ring = fillerTint(i, seed);
             const vars = {
               ...pos,
               "--i": i,
@@ -346,7 +343,7 @@ export default function HoneycombGrid({
                     data-cap={i}
                     aria-hidden
                     className={`mcap ${i % 2 ? "lane-b" : "lane-a"} ${isActive} ${isShown}`}
-                    style={{ ...pos, "--i": i, "--odd": i % 2, "--tint": ring } as CSSProperties}
+                    style={{ ...pos, "--i": i, "--odd": i % 2, "--tint": "#ffffff" } as CSSProperties}
                     onClick={() => {
                       if (swallowClick.current) {
                         swallowClick.current = false;

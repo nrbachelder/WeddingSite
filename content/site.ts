@@ -16,7 +16,7 @@ export const site = {
   // and "coming soon"). Set to null to go back to the "coming soon" page.
   rsvpUrl: "https://nickandemma-wedding.rsvpify.com" as string | null,
   // When RSVPs open on RSVPify, shown in the RSVP instructions
-  rsvpOpensLabel: "January 1, 2027",
+  rsvpOpensLabel: "January 30, 2027",
   // TBD: set an ISO date (e.g. "2027-04-15") plus label to show the deadline and close the form after it
   rsvpDeadline: null as string | null,
   rsvpDeadlineLabel: "",

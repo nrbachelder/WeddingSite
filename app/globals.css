@@ -282,7 +282,8 @@ main {
   .band {
     --w: 44vw !important;
     --h: calc(var(--w) / 0.866);
-    --zoom: 1.2;
+    /* phones zoom the photo nearest the middle less than desktop (1.35) */
+    --zoom: 1.1;
     height: calc((var(--n) - 1) * 0.75 * var(--h) + var(--h));
   }
   /* Info cluster turned sideways: 1 on top, 2 side by side, 1 at the bottom */
