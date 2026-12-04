@@ -27,6 +27,23 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         .map((x) => x.i),
     [moments, cover],
   );
+  // Phones show the favorites in rows of 5 and 4, so a few are left out (picked by a fixed shuffle)
+  // to end on a full row and keep the honeycomb symmetrical
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const shownFavorites = useMemo(() => {
+    if (!mobile) return favorites;
+    let fit = 0;
+    for (let rows = 1, total = 5; total <= favorites.length; rows++, total += rows % 2 ? 5 : 4) fit = total;
+    const cut = new Set(shuffled(favorites.length, 530).slice(0, favorites.length - fit));
+    return favorites.filter((_, k) => !cut.has(k));
+  }, [favorites, mobile]);
   // The story in a shuffled order that is the same on every visit (a fixed-seed shuffle)
   const story = useMemo(() => shuffled(moments.length, 20270530), [moments.length]);
   const coverPhotos = useMemo(() => cover.map((id) => moments.findIndex((m) => m.id === id)).filter((i) => i >= 0), [moments, cover]);
@@ -132,15 +149,15 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         </Reveal>
         <Reveal still>
           <HoneycombGrid
-            count={favorites.length}
+            count={shownFavorites.length}
             target={215}
             timeline
             overview
             zoomOnScroll={false}
             tint={(k) => tintFor(k + 3)}
-            label={(k) => `${moments[favorites[k]].title}. Open photo.`}
-            onSelect={(k) => setOpen(favorites[k])}
-            renderTile={(k, w) => photo(moments[favorites[k]], `(max-width: 767px) 25vw, ${Math.ceil(w * 1.4)}px`, false)}
+            label={(k) => `${moments[shownFavorites[k]].title}. Open photo.`}
+            onSelect={(k) => setOpen(shownFavorites[k])}
+            renderTile={(k, w) => photo(moments[shownFavorites[k]], `(max-width: 767px) 25vw, ${Math.ceil(w * 1.4)}px`, false)}
           />
         </Reveal>
       </section>

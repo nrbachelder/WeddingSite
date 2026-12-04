@@ -476,8 +476,7 @@ main {
 
 /*
   Cover row: pointy-top hexagons with a fine white outline, like the story photos, each with its
-  year below. Desktop: one row. Phones: two rows of three on a 7-column half-hex grid, the second
-  row shifted half a hex.
+  year below. Desktop: one row. Phones: two rows of three, lined up in columns.
 */
 .cover-strip {
   /* shrinks on short screens so the favorites below still start on the first screen */
@@ -573,16 +572,11 @@ main {
 }
 @media (max-width: 767px) {
   .cover-strip {
-    --cw: calc((100vw - 3rem) / 3.5);
+    --cw: calc((100vw - 3rem) / 3.4);
     display: grid;
-    grid-template-columns: repeat(7, calc(var(--cw) / 2));
-    gap: 0;
-  }
-  .cover-item {
-    grid-column: span 2;
-  }
-  .cover-item:nth-child(4) {
-    grid-column: 2 / span 2;
+    grid-template-columns: repeat(3, var(--cw));
+    justify-content: center;
+    gap: 0 6px;
   }
   .cover-item:nth-child(n + 4) {
     margin-top: 10px;
