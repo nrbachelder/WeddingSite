@@ -27,6 +27,7 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         .map((x) => x.i),
     [moments, cover],
   );
+  // On phones the favorites also enlarge one by one as they scroll past (desktop: on hover).
   // Phones show the favorites in rows of 5 and 4, so a few are left out (picked by a fixed shuffle)
   // to end on a full row and keep the honeycomb symmetrical
   const [mobile, setMobile] = useState(false);
@@ -153,7 +154,7 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
             target={215}
             timeline
             overview
-            zoomOnScroll={false}
+            zoomOnScroll={mobile}
             tint={(k) => tintFor(k + 3)}
             label={(k) => `${moments[shownFavorites[k]].title}. Open photo.`}
             onSelect={(k) => setOpen(shownFavorites[k])}

@@ -195,13 +195,21 @@ export default function HoneycombGrid({
   useEffect(() => {
     if (!zoomOnScroll) return;
     let frame = 0;
-    let prev = -1;
+    let prev: number | null = -1;
     const measure = () => {
       frame = 0;
       // How far the pinned grid has been scrolled through
       const progress = span > 0 ? Math.min(1, Math.max(0, (stickTop - outer.current!.getBoundingClientRect().top) / span)) : 0;
-      let next = 0;
-      if (mobile) {
+      let next: number | null = 0;
+      if (mobile && intro) {
+        // Phone overview: step through the photos in reading order while the grid crosses the
+        // screen, from its top reaching 85% of the way down until its bottom passes 25%. None is
+        // zoomed before or after.
+        const r = outer.current!.getBoundingClientRect();
+        const vh = window.innerHeight;
+        const p = (vh * 0.85 - r.top) / (r.height + vh * 0.6);
+        next = p <= 0 || p >= 1 ? null : Math.min(count - 1, Math.floor(p * count));
+      } else if (mobile) {
         const mid = window.innerHeight / 2;
         let best = Infinity;
         outer.current?.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => {
@@ -227,7 +235,7 @@ export default function HoneycombGrid({
       }
       if (next !== prev) {
         // No tick on first paint, only when scrolling moves the zoom
-        if (prev !== -1) hapticTick();
+        if (prev !== -1 && next !== null) hapticTick();
         prev = next;
         setFocused(next);
         setHovered(null);
