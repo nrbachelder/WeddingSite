@@ -12,7 +12,7 @@ export default function Rsvp() {
 // RSVP instructions plus a button that opens the RSVPify form in a new tab
 function RsvpButton({ url }: { url: string }) {
   const steps = [
-    `RSVPs open ${site.rsvpOpensLabel}. Your party will receive a formal invitation before then.`,
+    `RSVPs open ${site.rsvpOpensLabel}. Your party will receive a formal invitation around then.`,
     "Tap the RSVP button below to open our RSVP page.",
     "Enter the first and last name of anyone in your party, as it appears on your invitation.",
     "You can then reply for everyone in your party at once.",
