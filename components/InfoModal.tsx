@@ -35,7 +35,7 @@ export default function InfoModal({ title, color, sections, onClose }: Props) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-8 pt-8 pb-6 text-center" style={{ background: color }}>
-          <h2 className="font-serif text-5xl text-[#111] italic">{title}</h2>
+          <h2 className="pl-[0.3em] text-3xl font-light uppercase tracking-[0.3em] text-[#111] sm:text-4xl">{title}</h2>
         </div>
         <div className="divide-y divide-ink/15 px-8 py-2">
           {sections.map((s) => (

@@ -21,7 +21,7 @@ function RsvpButton({ url }: { url: string }) {
   ];
   return (
     <div className="mx-auto mt-6 mb-16 flex max-w-lg flex-col items-center rounded border-[1.5px] border-ink px-8 py-12 text-center">
-      <h2 className="font-serif text-4xl italic">How to RSVP</h2>
+      <h2 className="font-light text-xl uppercase tracking-[0.3em] sm:text-2xl">How to RSVP</h2>
       <ol className="mt-8 space-y-5 font-serif text-lg leading-snug">
         {steps.map((step, k) => (
           <li key={k}>
@@ -47,7 +47,7 @@ function RsvpButton({ url }: { url: string }) {
 function RsvpSoon() {
   return (
     <div className="mx-auto mt-6 mb-16 flex max-w-lg flex-col items-center rounded border-[1.5px] border-ink px-8 py-12 text-center">
-      <h2 className="font-serif text-4xl italic">RSVP coming soon</h2>
+      <h2 className="font-light text-xl uppercase tracking-[0.3em] sm:text-2xl">RSVP coming soon</h2>
       <p className="mt-5 font-serif text-lg leading-relaxed">
         A formal invitation will follow. Once it arrives, you can RSVP right here.
       </p>
