@@ -10,6 +10,16 @@ export default function Honeycomb({ moments: source }: { moments: Moment[] }) {
   const [open, setOpen] = useState<number | null>(null);
   // Both the intro honeycomb and the scrolling timeline run newest to oldest
   const moments = useMemo(() => newestFirst(source), [source]);
+  // Best photos of the two of us lead the intro honeycomb, out of date order
+  const featured = useMemo(
+    () =>
+      moments
+        .map((m, i) => ({ f: m.featured, i }))
+        .filter((x) => x.f !== undefined)
+        .sort((a, b) => a.f! - b.f!)
+        .map((x) => x.i),
+    [moments],
+  );
 
   return (
     <>
@@ -17,10 +27,11 @@ export default function Honeycomb({ moments: source }: { moments: Moment[] }) {
         count={moments.length}
         target={215}
         timeline
+        featured={featured}
         renderCaption={(i) => (
           <>
             {moments[i].date && <span className="text-[0.62rem] uppercase tracking-[0.18em]">{moments[i].date}</span>}
-            <span className="text-sm leading-snug uppercase tracking-[0.2em]">{moments[i].title}</span>
+            <span className="text-xs leading-snug uppercase tracking-[0.08em] md:text-sm md:tracking-[0.2em]">{moments[i].title}</span>
           </>
         )}
         tint={(i) => tintFor(i + 3)}

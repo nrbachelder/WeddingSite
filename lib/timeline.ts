@@ -10,6 +10,8 @@ export type Moment = {
   /** CSS object-position, e.g. "50% 30%", to keep faces inside the hexagon */
   focal?: string;
   alt?: string;
+  /** Featured couple photo: leads the intro honeycomb (top row), lowest number first */
+  featured?: number;
 };
 
 export const timeline = data as Moment[];

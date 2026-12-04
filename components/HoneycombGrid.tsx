@@ -19,7 +19,14 @@ function fisheye(dist: number) {
   return { s: 0.95, push: 1 };
 }
 
-const sameOrder = (i: number) => i;
+const NONE: number[] = [];
+
+// Intro reading order: the first `top` featured photos, then every other photo in index order
+function introSequence(count: number, featured: number[], top: number) {
+  const lead = featured.slice(0, top);
+  const skip = new Set(lead);
+  return [...lead, ...Array.from({ length: count }, (_, i) => i).filter((i) => !skip.has(i))];
+}
 
 type Props = {
   count: number;
@@ -35,8 +42,11 @@ type Props = {
     each photo with an outline caption box
   */
   timeline?: boolean;
-  /** Timeline: where photo i sits in the intro honeycomb's reading order (default: i) */
-  introOrder?: (i: number) => number;
+  /**
+    Timeline: photos (by index, best first) that lead the intro honeycomb, filling its top row on
+    desktop and top two rows on phones; the rest follow in index order
+  */
+  featured?: number[];
   /** Caption shown in the zoomed photo's caption box */
   renderCaption?: (i: number) => ReactNode;
   className?: string;
@@ -64,7 +74,7 @@ export default function HoneycombGrid({
   withFillers = false,
   columns,
   timeline = false,
-  introOrder = sameOrder,
+  featured = NONE,
   renderCaption,
   className = "",
   tint,
@@ -85,6 +95,10 @@ export default function HoneycombGrid({
   const [introDone, setIntroDone] = useState(false);
   // The tap that unfolds the intro shouldn't also open a photo
   const swallowClick = useRef(false);
+  // Photo tapped in the intro: once the timeline unfolds, scroll to that photo's place in it
+  const jumpTo = useRef<number | null>(null);
+  // While that scroll runs, passing the very top must not bring the intro back
+  const jumping = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -114,15 +128,22 @@ export default function HoneycombGrid({
   const { cells, w, height } = useMemo(() => {
     if (timeline) {
       if (!intro || mobile) return path;
-      // Desktop intro: photo i takes slot introOrder(i) of the honeycomb
-      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh - size.top - 24));
-      const cells = Array.from({ length: count }, (_, i) => ({ ...g.cells[introOrder(i)], i }));
+      // Desktop intro: featured photos fill the separate top row, the rest follow in order
+      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh - size.top - 24), featured.length);
+      const order = introSequence(count, featured, g.top);
+      const cells = g.cells.map((c, s) => ({ ...c, i: order[s] }));
       return { cells, w: g.w, height: Math.max(...g.cells.map((c) => c.y)) + g.w * 0.866 };
     }
     return buildLayout(count, size.width || 1200, size.vh - 140, target, withFillers, columns, seed);
-  }, [timeline, intro, mobile, path, count, size, target, withFillers, columns, seed, introOrder]);
+  }, [timeline, intro, mobile, path, count, size, target, withFillers, columns, seed, featured]);
   const pinned = zoomOnScroll && !timeline;
-  const mobileIntro = useMemo(() => mobileIntroLayout(count), [count]);
+  // Phones: slot of each photo in the intro honeycomb (featured block first)
+  const mobileIntro = useMemo(() => {
+    const g = mobileIntroLayout(count, featured.length);
+    const slotOf: number[] = [];
+    introSequence(count, featured, g.top).forEach((i, s) => (slotOf[i] = s));
+    return { ...g, slotOf };
+  }, [count, featured]);
 
   // Leave the intro on the first real scroll, and bring it back whenever the page returns to the
   // very top. (A tap-unfold at the top fires no scroll event, so it stays unfolded until scrolled.)
@@ -130,11 +151,42 @@ export default function HoneycombGrid({
     if (!timeline) return;
     const onScroll = () => {
       if (window.scrollY > 8) setIntroDone(true);
-      else if (window.scrollY <= 2) setIntroDone(false);
+      else if (window.scrollY <= 2 && !jumping.current) setIntroDone(false);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [timeline]);
+  // After a tap on an intro photo unfolds the timeline, scroll so that photo is the zoomed one,
+  // using the same geometry the scroll handler below uses to pick the zoomed photo
+  useEffect(() => {
+    const i = jumpTo.current;
+    if (intro || i === null || !band.current) return;
+    jumpTo.current = null;
+    let top: number;
+    if (mobile) {
+      // Phones zoom the photo nearest the middle of the screen: center photo i's zigzag spot
+      const w = 0.44 * window.innerWidth; // phones: --w is 44vw (globals.css)
+      const h = w / 0.866;
+      const bandTop = band.current.getBoundingClientRect().top + window.scrollY;
+      top = bandTop + i * 0.75 * h + h / 2 - window.innerHeight / 2;
+    } else {
+      // Desktop: invert the scan line (see measure) to land in the middle of photo i's step
+      const row = Math.floor(i / path.perRow);
+      const inRow = Math.min(path.perRow, count - row * path.perRow);
+      const scan = (row + ((i % path.perRow) + 0.5) / inRow) * path.pitch;
+      const line = scan >= path.pitch / 2 ? scan - path.pitch / 4 : scan / 2;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      top = (line / path.height) * scrollable;
+    }
+    jumping.current = true;
+    const done = setTimeout(() => (jumping.current = false), 2000);
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    return () => {
+      clearTimeout(done);
+      jumping.current = false;
+    };
+  }, [intro, mobile, count, path]);
+
   // Tiles take 750ms to glide between the intro and the zigzag, and offset* reads their in-between
   // spots, so the zoom is laid out again once they arrive
   const [settled, setSettled] = useState(0);
@@ -286,9 +338,11 @@ export default function HoneycombGrid({
             } as CSSProperties
           }
           onMouseLeave={() => setHovered(null)}
-          onPointerDownCapture={() => {
+          onPointerDownCapture={(e) => {
             if (!intro) return;
             swallowClick.current = true;
+            const tile = (e.target as HTMLElement).closest<HTMLElement>(".slot[data-i]");
+            jumpTo.current = tile ? Number(tile.dataset.i) : null;
             setIntroDone(true);
           }}
         >
@@ -307,8 +361,8 @@ export default function HoneycombGrid({
               "--odd": i % 2,
               "--mx": cell.mx,
               "--my": cell.my,
-              "--ix": mobileIntro.photos[introOrder(i)]?.ix,
-              "--iy": mobileIntro.photos[introOrder(i)]?.iy,
+              "--ix": mobileIntro.photos[mobileIntro.slotOf[i]]?.ix,
+              "--iy": mobileIntro.photos[mobileIntro.slotOf[i]]?.iy,
               "--tile": tint(i),
               "--ring": "#ffffff",
             } as CSSProperties;

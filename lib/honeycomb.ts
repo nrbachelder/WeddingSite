@@ -119,15 +119,16 @@ export function windingLayout(n: number, width: number, vh: number, zoom = 1.35)
   Desktop intro: every photo in one compact flat-top honeycomb, as wide as the page and short
   enough to fit maxHeight. The short last row is centered by whole columns, which is exact when
   its spare slots split evenly; one more column is used when that makes them split evenly.
+  `top` is how many featured photos fit in the first row (they lead the reading order).
 */
-export function introLayout(n: number, width: number, maxHeight: number) {
+export function introLayout(n: number, width: number, maxHeight: number, featured = 0) {
   const fit = (cols: number) => {
     const w = width / (0.75 * (cols - 1) + 1);
     const rows = Math.ceil(n / cols);
     return { cols, w, rows, last: n - (rows - 1) * cols, fits: (rows + 0.5) * w * 0.866 <= maxHeight };
   };
   let g = fit(3);
-  for (let cols = 3; cols < 16 && !g.fits; ) g = fit(++cols);
+  for (let cols = 3; cols < 24 && !g.fits; ) g = fit(++cols);
   const wider = fit(g.cols + 1);
   if ((g.cols - g.last) % 2 === 1 && (wider.cols - wider.last) % 2 === 0) g = wider;
 
@@ -137,7 +138,7 @@ export function introLayout(n: number, width: number, maxHeight: number) {
     const c = (i % g.cols) + (row === g.rows - 1 ? Math.floor((g.cols - g.last) / 2) : 0);
     return { kind: "item", i, col: c, x: c * 0.75 * g.w, y: row * h + (c % 2) * (h / 2) };
   });
-  return { cells, w: g.w };
+  return { cells, w: g.w, top: Math.min(featured, g.cols, n) };
 }
 
 // Odd columns sit half a hex lower ("odd-q" layout). In axial coordinates every neighbor
@@ -191,12 +192,17 @@ function columnLayout(columns: number[], width: number, maxHeight: number, targe
   narrow rows shifted half a hex. The last (partial) row is centered. Rows must keep their
   half-hex offset to interlock, so a partial row can only sit exactly centered when its spare
   slots split evenly; if the usual wide-first pattern can't do that, start with a narrow row.
+
+  `top` is how many featured photos fill the first two rows (5 + 4); they lead the reading order.
 */
 export const INTRO_WIDE = 5;
+const MOBILE_FEATURED = INTRO_WIDE * 2 - 1;
 
-export function mobileIntroLayout(count: number) {
+type IntroRow = { narrow: boolean; n: number };
+
+function introRows(count: number) {
   const build = (narrowFirst: boolean) => {
-    const rows: { narrow: boolean; n: number }[] = [];
+    const rows: IntroRow[] = [];
     for (let left = count, r = 0; left > 0; r++) {
       const narrow = (r % 2 === 1) !== narrowFirst;
       const n = Math.min(left, INTRO_WIDE - (narrow ? 1 : 0));
@@ -205,17 +211,21 @@ export function mobileIntroLayout(count: number) {
     }
     return rows;
   };
-  const spare = (rows: { narrow: boolean; n: number }[]) => {
+  const spare = (rows: IntroRow[]) => {
     const last = rows[rows.length - 1];
-    return INTRO_WIDE - (last.narrow ? 1 : 0) - last.n;
+    return rows.length ? INTRO_WIDE - (last.narrow ? 1 : 0) - last.n : 0;
   };
   let rows = build(false);
   if (spare(rows) % 2 === 1 && spare(build(true)) % 2 === 0) rows = build(true);
+  return { rows, spare: spare(rows) };
+}
 
+export function mobileIntroLayout(count: number, featured = 0) {
+  const { rows, spare } = introRows(count);
   const photos: { ix: number; iy: number }[] = [];
   rows.forEach(({ narrow, n }, iy) => {
-    const offset = iy === rows.length - 1 ? Math.floor(spare(rows) / 2) : 0;
+    const offset = iy === rows.length - 1 ? Math.floor(spare / 2) : 0;
     for (let j = 0; j < n; j++) photos.push({ ix: offset + j + (narrow ? 0.5 : 0), iy });
   });
-  return { photos, rows: rows.length };
+  return { photos, rows: rows.length, top: Math.min(featured, MOBILE_FEATURED, count) };
 }

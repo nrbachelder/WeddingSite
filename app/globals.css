@@ -336,7 +336,7 @@ main {
     top: calc(var(--i) * 0.75 * var(--h) + var(--h) / 2);
     left: calc((1 - var(--odd)) * (var(--w) + var(--lead)));
     width: calc(100% - var(--w) - var(--lead));
-    padding: 0.6rem 0.75rem;
+    padding: 0.5rem 0.4rem;
     border: 1.5px solid var(--tint);
     border-radius: 4px;
     background: var(--paper);

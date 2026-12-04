@@ -2,11 +2,28 @@
   {
     "id": "best-friends-from-the-start",
     "date": "Winter 2015",
-    "title": "Best friends from the start",
+    "title": "From the start",
     "caption": "Maybe our first photo together ever. We were best friends from the start!",
     "image": "/timeline/01-best-friends-from-the-start.webp",
     "focal": "50% 55%",
     "alt": "Maybe our first photo together ever. We were best friends from the start!"
+  },
+  {
+    "id": "campfire",
+    "date": "2015",
+    "title": "Campfire",
+    "caption": "Campfire with the fellas",
+    "image": "/timeline/p2-46-campfire.webp",
+    "alt": "Campfire with the fellas"
+  },
+  {
+    "id": "palmer-returns",
+    "date": "2016",
+    "title": "Palmer returns",
+    "caption": "Palmer returns",
+    "image": "/timeline/p2-48-palmer-returns.webp",
+    "focal": "50% 30%",
+    "alt": "Palmer returns"
   },
   {
     "id": "junior-prom",
@@ -15,15 +32,17 @@
     "caption": "Junior prom! Apparently no one was shocked when we made things Instagram official",
     "image": "/timeline/02-junior-prom.webp",
     "focal": "50% 30%",
-    "alt": "Junior prom! Apparently no one was shocked when we made things Instagram official"
+    "alt": "Junior prom! Apparently no one was shocked when we made things Instagram official",
+    "featured": 9
   },
   {
     "id": "dinner-in-downtown-durham",
     "date": "Winter 2017",
-    "title": "Dinner in downtown Durham",
+    "title": "Dinner in Durham",
     "caption": "Dinner in downtown Durham … imagine telling 17 year old us we would be living in an apartment about 100 feet away from this spot 10 years later…",
     "image": "/timeline/03-dinner-in-downtown-durham.webp",
-    "alt": "Dinner in downtown Durham … imagine telling 17 year old us we would be living in an apartment about 100 feet away from this spot 10 years later…"
+    "alt": "Dinner in downtown Durham … imagine telling 17 year old us we would be living in an apartment about 100 feet away from this spot 10 years later…",
+    "featured": 21
   },
   {
     "id": "homecoming",
@@ -31,7 +50,8 @@
     "title": "Homecoming",
     "caption": "Homecoming - Only real ones remember Nicholas BALLCHELLER 💀",
     "image": "/timeline/04-homecoming.webp",
-    "alt": "Homecoming - Only real ones remember Nicholas BALLCHELLER 💀"
+    "alt": "Homecoming - Only real ones remember Nicholas BALLCHELLER 💀",
+    "featured": 11
   },
   {
     "id": "with-da-boys",
@@ -40,6 +60,14 @@
     "caption": "With da boys",
     "image": "/timeline/05-with-da-boys.webp",
     "alt": "With da boys"
+  },
+  {
+    "id": "homecoming-2",
+    "date": "2017",
+    "title": "Homecoming",
+    "caption": "Homecoming",
+    "image": "/timeline/p2-45-homecoming-2.webp",
+    "alt": "Homecoming"
   },
   {
     "id": "1-year-together",
@@ -66,13 +94,23 @@
     "alt": "Promposal!"
   },
   {
+    "id": "graduation-day",
+    "date": "2018",
+    "title": "Graduation day",
+    "caption": "High school graduation",
+    "image": "/timeline/p2-01-graduation-day.webp",
+    "focal": "50% 55%",
+    "alt": "High school graduation"
+  },
+  {
     "id": "high-school-graduation",
     "date": "Summer 2018",
     "title": "High school graduation",
     "caption": "High school graduation. Go Red Wolves!",
     "image": "/timeline/09-high-school-graduation.webp",
     "focal": "50% 25%",
-    "alt": "High school graduation. Go Red Wolves!"
+    "alt": "High school graduation. Go Red Wolves!",
+    "featured": 16
   },
   {
     "id": "first-visit-to-maine",
@@ -93,10 +131,36 @@
   {
     "id": "emma-s-freshman-dorm",
     "date": "Summer 2018",
-    "title": "Emma's freshman dorm",
+    "title": "Freshman dorm",
     "caption": "Emma’s freshman year dorm at Bard - Did Mel take this?",
     "image": "/timeline/12-emma-s-freshman-dorm.webp",
     "alt": "Emma’s freshman year dorm at Bard - Did Mel take this?"
+  },
+  {
+    "id": "kayaking-in-york",
+    "date": "2018",
+    "title": "Kayaking in York",
+    "caption": "Kayaking in York, ME",
+    "image": "/timeline/p2-02-kayaking-in-york.webp",
+    "alt": "Kayaking in York, ME"
+  },
+  {
+    "id": "summers-in-york",
+    "date": "2018",
+    "title": "Summers in York",
+    "caption": "Summers in York",
+    "image": "/timeline/p2-03-summers-in-york.webp",
+    "focal": "50% 35%",
+    "alt": "Summers in York",
+    "featured": 13
+  },
+  {
+    "id": "homecoming-court",
+    "date": "2018",
+    "title": "Homecoming court",
+    "caption": "Homecoming",
+    "image": "/timeline/p2-47-homecoming-court.webp",
+    "alt": "Homecoming"
   },
   {
     "id": "nick-visits-bard",
@@ -110,11 +174,12 @@
   {
     "id": "nick-s-freshman-year",
     "date": "Spring 2019",
-    "title": "Nick's freshman year",
+    "title": "Nick at UCSB",
     "caption": "On the quad outside Nick’s freshman year dorm in Santa Barbara. First year of long distance, done!",
     "image": "/timeline/14-nick-s-freshman-year.webp",
     "focal": "50% 60%",
-    "alt": "On the quad outside Nick’s freshman year dorm in Santa Barbara. First year of long distance, done!"
+    "alt": "On the quad outside Nick’s freshman year dorm in Santa Barbara. First year of long distance, done!",
+    "featured": 22
   },
   {
     "id": "spain",
@@ -122,7 +187,8 @@
     "title": "Spain",
     "caption": "First time traveling abroad together. Spain with the Bachelders!",
     "image": "/timeline/15-spain.webp",
-    "alt": "First time traveling abroad together. Spain with the Bachelders!"
+    "alt": "First time traveling abroad together. Spain with the Bachelders!",
+    "featured": 19
   },
   {
     "id": "more-spain",
@@ -131,6 +197,31 @@
     "caption": "More adventuring in Spain",
     "image": "/timeline/16-more-spain.webp",
     "alt": "More adventuring in Spain"
+  },
+  {
+    "id": "spain-by-the-sea",
+    "date": "2019",
+    "title": "Spain by the sea",
+    "caption": "Spain",
+    "image": "/timeline/p2-42-spain-by-the-sea.webp",
+    "alt": "Spain",
+    "featured": 17
+  },
+  {
+    "id": "upset-spain",
+    "date": "2019",
+    "title": "Upset Spain",
+    "caption": "Upset Spain",
+    "image": "/timeline/p2-43-upset-spain.webp",
+    "alt": "Upset Spain"
+  },
+  {
+    "id": "happy-spain",
+    "date": "2019",
+    "title": "Happy Spain",
+    "caption": "Happy Spain",
+    "image": "/timeline/p2-44-happy-spain.webp",
+    "alt": "Happy Spain"
   },
   {
     "id": "emma-turns-20",
@@ -143,7 +234,7 @@
   {
     "id": "more-pandemic-birthdays",
     "date": "Spring 2020",
-    "title": "More pandemic birthdays",
+    "title": "More birthdays",
     "caption": "More pandemic birthdays",
     "image": "/timeline/18-more-pandemic-birthdays.webp",
     "alt": "More pandemic birthdays"
@@ -154,7 +245,18 @@
     "title": "York trip",
     "caption": "York trip!",
     "image": "/timeline/19-york-trip.webp",
-    "alt": "York trip!"
+    "alt": "York trip!",
+    "featured": 12
+  },
+  {
+    "id": "nc-beach",
+    "date": "2020",
+    "title": "NC beach",
+    "caption": "Beach in NC",
+    "image": "/timeline/p2-41-nc-beach.webp",
+    "focal": "50% 45%",
+    "alt": "Beach in NC",
+    "featured": 18
   },
   {
     "id": "pandemic-christmas",
@@ -171,7 +273,16 @@
     "title": "Ski trip in VA",
     "caption": "Ski trip in VA!",
     "image": "/timeline/21-ski-trip-in-va.webp",
-    "alt": "Ski trip in VA!"
+    "alt": "Ski trip in VA!",
+    "featured": 6
+  },
+  {
+    "id": "skiing-once",
+    "date": "2021",
+    "title": "Skiing, once",
+    "caption": "The first and last time Nick got Emma to come skiing",
+    "image": "/timeline/p2-40-skiing-once.webp",
+    "alt": "The first and last time Nick got Emma to come skiing"
   },
   {
     "id": "york-spring-break",
@@ -179,7 +290,8 @@
     "title": "York spring break",
     "caption": "York, Maine Spring Break",
     "image": "/timeline/22-york-spring-break.webp",
-    "alt": "York, Maine Spring Break"
+    "alt": "York, Maine Spring Break",
+    "featured": 20
   },
   {
     "id": "emma-and-the-girls",
@@ -197,7 +309,8 @@
     "caption": "Nick’s 21st birthday!",
     "image": "/timeline/24-nick-s-21st-birthday.webp",
     "focal": "50% 60%",
-    "alt": "Nick’s 21st birthday!"
+    "alt": "Nick’s 21st birthday!",
+    "featured": 15
   },
   {
     "id": "our-first-gig",
@@ -254,7 +367,7 @@
   {
     "id": "emma-s-graduation-weekend",
     "date": "Spring 2022",
-    "title": "Emma's graduation weekend",
+    "title": "Graduation weekend",
     "caption": "Loren and Nick come for Emma’s graduation weekend",
     "image": "/timeline/31-emma-s-graduation-weekend.webp",
     "alt": "Loren and Nick come for Emma’s graduation weekend"
@@ -262,7 +375,7 @@
   {
     "id": "emma-graduates-bard",
     "date": "Spring 2022",
-    "title": "Emma graduates Bard",
+    "title": "Bard graduation",
     "caption": "Emma graduates from Bard College",
     "image": "/timeline/32-emma-graduates-bard.webp",
     "alt": "Emma graduates from Bard College"
@@ -277,13 +390,40 @@
     "alt": "Emma, Dylan and Nick in the back seat, David and Wendy in the front - Moving Emma to Durham!"
   },
   {
+    "id": "songwriting",
+    "date": "2022",
+    "title": "Songwriting",
+    "caption": "Emma songwriting",
+    "image": "/timeline/p2-30-songwriting.webp",
+    "focal": "50% 45%",
+    "alt": "Emma songwriting"
+  },
+  {
+    "id": "luna-bear",
+    "date": "2022",
+    "title": "Luna Bear",
+    "caption": "Nick and Luna Bear",
+    "image": "/timeline/p2-31-luna-bear.webp",
+    "focal": "50% 40%",
+    "alt": "Nick and Luna Bear"
+  },
+  {
+    "id": "family-at-ucsb",
+    "date": "2022",
+    "title": "Family at UCSB",
+    "caption": "Nick’s graduation",
+    "image": "/timeline/p2-35-family-at-ucsb.webp",
+    "alt": "Nick’s graduation"
+  },
+  {
     "id": "nick-graduates-ucsb",
     "date": "Summer 2022",
-    "title": "Nick graduates UCSB",
+    "title": "UCSB graduation",
     "caption": "Nick graduates from UCSB",
     "image": "/timeline/34-nick-graduates-ucsb.webp",
     "focal": "50% 35%",
-    "alt": "Nick graduates from UCSB"
+    "alt": "Nick graduates from UCSB",
+    "featured": 8
   },
   {
     "id": "last-night-in-sb",
@@ -301,7 +441,8 @@
     "caption": "Big Sur trip!",
     "image": "/timeline/36-big-sur.webp",
     "focal": "50% 78%",
-    "alt": "Big Sur trip!"
+    "alt": "Big Sur trip!",
+    "featured": 4
   },
   {
     "id": "cambria",
@@ -399,12 +540,88 @@
     "alt": "Palm visits NC!"
   },
   {
+    "id": "robin-and-emma",
+    "date": "2022",
+    "title": "Robin and Emma",
+    "caption": "Mom (Robin) and Emma",
+    "image": "/timeline/p2-32-robin-and-emma.webp",
+    "alt": "Mom (Robin) and Emma"
+  },
+  {
+    "id": "fashion-trend",
+    "date": "2022",
+    "title": "Fashion trend",
+    "caption": "Nick’s new fashion trend",
+    "image": "/timeline/p2-33-fashion-trend.webp",
+    "focal": "50% 40%",
+    "alt": "Nick’s new fashion trend"
+  },
+  {
+    "id": "california-fam",
+    "date": "2022",
+    "title": "California fam",
+    "caption": "California with Nick’s family",
+    "image": "/timeline/p2-34-california-fam.webp",
+    "alt": "California with Nick’s family"
+  },
+  {
+    "id": "california-stroll",
+    "date": "2022",
+    "title": "California stroll",
+    "caption": "California stroll",
+    "image": "/timeline/p2-36-california-stroll.webp",
+    "alt": "California stroll",
+    "featured": 14
+  },
+  {
+    "id": "busking",
+    "date": "2022",
+    "title": "Busking",
+    "caption": "Busking with Lawson",
+    "image": "/timeline/p2-37-busking.webp",
+    "focal": "50% 35%",
+    "alt": "Busking with Lawson"
+  },
+  {
+    "id": "wendy-s-birthday",
+    "date": "2022",
+    "title": "Wendy's birthday",
+    "caption": "Wendy’s birthday",
+    "image": "/timeline/p2-38-wendy-s-birthday.webp",
+    "alt": "Wendy’s birthday"
+  },
+  {
+    "id": "back-in-york",
+    "date": "2022",
+    "title": "Back in York",
+    "caption": "Back in York",
+    "image": "/timeline/p2-39-back-in-york.webp",
+    "alt": "Back in York"
+  },
+  {
     "id": "the-durham-crew",
     "date": "Spring 2023",
     "title": "The Durham crew",
     "caption": "Hanging with the Durham crew :)",
     "image": "/timeline/48-the-durham-crew.webp",
     "alt": "Hanging with the Durham crew :)"
+  },
+  {
+    "id": "family-time",
+    "date": "2023",
+    "title": "Family time",
+    "caption": "Family time",
+    "image": "/timeline/p2-28-family-time.webp",
+    "focal": "50% 30%",
+    "alt": "Family time"
+  },
+  {
+    "id": "portugal",
+    "date": "2023",
+    "title": "Portugal",
+    "caption": "Portugal with Bri",
+    "image": "/timeline/p2-50-portugal.webp",
+    "alt": "Portugal with Bri"
   },
   {
     "id": "meeting-nana-poppy",
@@ -441,6 +658,25 @@
     "alt": "Band photo shoot + Ellie"
   },
   {
+    "id": "athens",
+    "date": "August 2023",
+    "title": "Athens",
+    "caption": "Athens",
+    "image": "/timeline/p2-05-athens.webp",
+    "focal": "50% 60%",
+    "alt": "Athens",
+    "featured": 5
+  },
+  {
+    "id": "beer-thirty",
+    "date": "September 2023",
+    "title": "Beer thirty",
+    "caption": "Jetlagged Beer Thirty!",
+    "image": "/timeline/p2-04-beer-thirty.webp",
+    "alt": "Jetlagged Beer Thirty!",
+    "featured": 7
+  },
+  {
     "id": "king-of-foster-pool",
     "date": "Summer 2024",
     "title": "King of Foster Pool",
@@ -475,6 +711,15 @@
     "alt": "Recording our first EP together at Drop of Sun Studios in Western NC, thanks to Lawson!"
   },
   {
+    "id": "christmas-2",
+    "date": "2023",
+    "title": "Christmas",
+    "caption": "Christmas",
+    "image": "/timeline/p2-29-christmas-2.webp",
+    "focal": "50% 35%",
+    "alt": "Christmas"
+  },
+  {
     "id": "the-carraway-crew",
     "date": "Spring 2024",
     "title": "The Carraway Crew",
@@ -485,10 +730,36 @@
   {
     "id": "nick-graduates-duke",
     "date": "Spring 2024",
-    "title": "Nick graduates Duke",
+    "title": "Duke graduation",
     "caption": "Nick graduates from Duke!",
     "image": "/timeline/58-nick-graduates-duke.webp",
     "alt": "Nick graduates from Duke!"
+  },
+  {
+    "id": "duke-grad-day",
+    "date": "2024",
+    "title": "Duke grad day",
+    "caption": "Nick’s Duke graduation",
+    "image": "/timeline/p2-27-duke-grad-day.webp",
+    "focal": "50% 35%",
+    "alt": "Nick’s Duke graduation",
+    "featured": 23
+  },
+  {
+    "id": "family-hot-tub",
+    "date": "2024",
+    "title": "Family hot tub",
+    "caption": "Family hot tub",
+    "image": "/timeline/p2-25-family-hot-tub.webp",
+    "alt": "Family hot tub"
+  },
+  {
+    "id": "durham-bulls-2",
+    "date": "2024",
+    "title": "Durham Bulls",
+    "caption": "Durham Bulls",
+    "image": "/timeline/p2-26-durham-bulls-2.webp",
+    "alt": "Durham Bulls"
   },
   {
     "id": "san-diego-marathon",
@@ -498,6 +769,15 @@
     "image": "/timeline/59-san-diego-marathon.webp",
     "focal": "50% 45%",
     "alt": "Nick runs a marathon in San Diego!"
+  },
+  {
+    "id": "declan-visits",
+    "date": "2024",
+    "title": "Declan visits",
+    "caption": "Declan and Emma in Durham",
+    "image": "/timeline/p2-49-declan-visits.webp",
+    "focal": "50% 75%",
+    "alt": "Declan and Emma in Durham"
   },
   {
     "id": "the-pepper-incident",
@@ -511,10 +791,51 @@
   {
     "id": "christmas-at-the-carolina-inn",
     "date": "Winter 2024",
-    "title": "Christmas at the Carolina Inn",
+    "title": "Carolina Inn Christmas",
     "caption": "Christmas at the Carolina Inn!",
     "image": "/timeline/61-christmas-at-the-carolina-inn.webp",
     "alt": "Christmas at the Carolina Inn!"
+  },
+  {
+    "id": "sb-new-year-s",
+    "date": "2024",
+    "title": "SB New Year's",
+    "caption": "Santa Barbara New Year’s",
+    "image": "/timeline/p2-24-sb-new-year-s.webp",
+    "alt": "Santa Barbara New Year’s"
+  },
+  {
+    "id": "moving-again",
+    "date": "February 2025",
+    "title": "Moving again",
+    "caption": "Moving again",
+    "image": "/timeline/p2-07-moving-again.webp",
+    "focal": "50% 35%",
+    "alt": "Moving again"
+  },
+  {
+    "id": "durham-bulls",
+    "date": "April 2025",
+    "title": "Durham Bulls",
+    "caption": "Durham Bulls",
+    "image": "/timeline/p2-06-durham-bulls.webp",
+    "alt": "Durham Bulls"
+  },
+  {
+    "id": "beer-garden-gig",
+    "date": "2025",
+    "title": "Beer garden gig",
+    "caption": "Gig at Durham Beer Garden",
+    "image": "/timeline/p2-21-beer-garden-gig.webp",
+    "alt": "Gig at Durham Beer Garden"
+  },
+  {
+    "id": "beer-garden-gig-2",
+    "date": "2025",
+    "title": "Beer garden gig",
+    "caption": "Gig at Durham Beer Garden",
+    "image": "/timeline/p2-22-beer-garden-gig-2.webp",
+    "alt": "Gig at Durham Beer Garden"
   },
   {
     "id": "twins-at-eno-fest",
@@ -526,13 +847,30 @@
     "alt": "Twins at the Eno Fest!"
   },
   {
+    "id": "bryce-s-wedding",
+    "date": "August 2025",
+    "title": "Bryce's wedding",
+    "caption": "Bryce’s wedding with Noah and Stacia!",
+    "image": "/timeline/p2-08-bryce-s-wedding.webp",
+    "alt": "Bryce’s wedding with Noah and Stacia!"
+  },
+  {
     "id": "italy",
     "date": "Fall 2025",
     "title": "Italy",
     "caption": "Fam trip to Italy!",
     "image": "/timeline/63-italy.webp",
     "focal": "50% 75%",
-    "alt": "Fam trip to Italy!"
+    "alt": "Fam trip to Italy!",
+    "featured": 3
+  },
+  {
+    "id": "christmas",
+    "date": "2025",
+    "title": "Christmas",
+    "caption": "Christmas",
+    "image": "/timeline/p2-23-christmas.webp",
+    "alt": "Christmas"
   },
   {
     "id": "the-proposal",
@@ -541,7 +879,8 @@
     "caption": "Celebrating our 9 year anniversary in Miami and Nick popped the question! Now we’re getting married and we want you to come!",
     "image": "/timeline/64-the-proposal.webp",
     "focal": "50% 55%",
-    "alt": "Celebrating our 9 year anniversary in Miami and Nick popped the question! Now we’re getting married and we want you to come!"
+    "alt": "Celebrating our 9 year anniversary in Miami and Nick popped the question! Now we’re getting married and we want you to come!",
+    "featured": 1
   },
   {
     "id": "miami-weekend",
@@ -551,6 +890,105 @@
     "image": "/timeline/65-miami-weekend.webp",
     "focal": "50% 40%",
     "alt": "More from our perfect weekend in Miami!"
+  },
+  {
+    "id": "coloring-book",
+    "date": "February 2026",
+    "title": "Coloring book",
+    "caption": "Post-engagement coloring book",
+    "image": "/timeline/p2-16-coloring-book.webp",
+    "focal": "50% 55%",
+    "alt": "Post-engagement coloring book"
+  },
+  {
+    "id": "miami",
+    "date": "February 2026",
+    "title": "Miami",
+    "caption": "Miami engagement!",
+    "image": "/timeline/p2-17-miami.webp",
+    "focal": "50% 50%",
+    "alt": "Miami engagement!"
+  },
+  {
+    "id": "cvs-run",
+    "date": "February 2026",
+    "title": "CVS run",
+    "caption": "Post-engagement CVS run",
+    "image": "/timeline/p2-19-cvs-run.webp",
+    "alt": "Post-engagement CVS run",
+    "featured": 10
+  },
+  {
+    "id": "engagement-dinner",
+    "date": "February 2026",
+    "title": "Engagement dinner",
+    "caption": "Engagement dinner",
+    "image": "/timeline/p2-20-engagement-dinner.webp",
+    "focal": "50% 60%",
+    "alt": "Engagement dinner"
+  },
+  {
+    "id": "philly-with-duhi",
+    "date": "March 2026",
+    "title": "Philly with Duhi",
+    "caption": "Philly with Duhi!",
+    "image": "/timeline/p2-18-philly-with-duhi.webp",
+    "focal": "50% 55%",
+    "alt": "Philly with Duhi!"
+  },
+  {
+    "id": "noah-stacia",
+    "date": "April 2026",
+    "title": "Noah & Stacia",
+    "caption": "Noah & Stacia’s wedding",
+    "image": "/timeline/p2-15-noah-stacia.webp",
+    "alt": "Noah & Stacia’s wedding",
+    "featured": 2
+  },
+  {
+    "id": "east-campus-runs",
+    "date": "2026",
+    "title": "East Campus runs",
+    "caption": "Running East Campus",
+    "image": "/timeline/p2-10-east-campus-runs.webp",
+    "focal": "50% 50%",
+    "alt": "Running East Campus"
+  },
+  {
+    "id": "trip-to-la",
+    "date": "2026",
+    "title": "Trip to LA",
+    "caption": "Trip to LA",
+    "image": "/timeline/p2-11-trip-to-la.webp",
+    "focal": "50% 45%",
+    "alt": "Trip to LA"
+  },
+  {
+    "id": "basil-grew",
+    "date": "2026",
+    "title": "Basil grew!",
+    "caption": "Emma’s basil grew!",
+    "image": "/timeline/p2-12-basil-grew.webp",
+    "focal": "50% 30%",
+    "alt": "Emma’s basil grew!"
+  },
+  {
+    "id": "nick-s-birthday",
+    "date": "June 2026",
+    "title": "Nick's birthday",
+    "caption": "Nick’s birthday",
+    "image": "/timeline/p2-13-nick-s-birthday.webp",
+    "focal": "50% 30%",
+    "alt": "Nick’s birthday"
+  },
+  {
+    "id": "emma-s-solo-gig",
+    "date": "2026",
+    "title": "Emma's solo gig",
+    "caption": "Emma solo gig",
+    "image": "/timeline/p2-14-emma-s-solo-gig.webp",
+    "focal": "50% 60%",
+    "alt": "Emma solo gig"
   },
   {
     "id": "band-nights",
@@ -576,5 +1014,13 @@
     "caption": "Weekly runs together!",
     "image": "/timeline/68-weekly-runs.webp",
     "alt": "Weekly runs together!"
+  },
+  {
+    "id": "duke-football",
+    "date": "September 2026",
+    "title": "Duke football",
+    "caption": "Duke football with Mike",
+    "image": "/timeline/p2-09-duke-football.webp",
+    "alt": "Duke football with Mike"
   }
 ]
