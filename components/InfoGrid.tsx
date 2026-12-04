@@ -20,7 +20,11 @@ const mapLink = `inline-block text-sm tracking-[0.15em] uppercase ${link}`;
 
 // Placeholder for details that aren't set yet
 const soon = (text: string) => <p className="italic">{text}</p>;
-const rsvpLine = `RSVPs open ${site.rsvpOpensLabel} on the RSVP tab. ${
+const rsvpLine = `${
+  site.rsvpOpensLabel
+    ? `RSVPs open ${site.rsvpOpensLabel} on the RSVP tab.`
+    : "RSVPs are coming soon, along with our formal invitations, on the RSVP tab."
+} ${
   site.rsvpDeadlineLabel ? `Kindly reply by ${site.rsvpDeadlineLabel}.` : "The reply-by date is to come."
 }`;
 const email = (
@@ -83,16 +87,27 @@ function buildItems(): InfoItem[] {
         { heading: "Getting there", body: <p>{site.travel.airport}</p> },
         {
           heading: "Where to stay",
-          body: site.travel.hotels.length ? (
+          body: site.travel.hotelBlock || site.travel.hotels.length ? (
             <>
-              {site.travel.hotels.map((h) => (
-                <p key={h.name}>
-                  <a href={h.url} target="_blank" rel="noreferrer" className={`italic ${link}`}>
-                    {h.name}
+              {site.travel.hotelBlock && (
+                <p>
+                  We’ll have a hotel room block at the{" "}
+                  <a href={site.travel.hotelBlock.url} target="_blank" rel="noreferrer" className={`italic ${link}`}>
+                    {site.travel.hotelBlock.name}
                   </a>
-                  <span className="block">{h.note}</span>
+                  . <span className="block">{site.travel.hotelBlock.note}</span>
                 </p>
-              ))}
+              )}
+              {site.travel.hotels.length > 0 && (
+                <>
+                  <p>{site.travel.hotelBlock ? "Other options include:" : "Places to stay:"}</p>
+                  {site.travel.hotels.map((h) => (
+                    <a key={h.name} href={h.url} target="_blank" rel="noreferrer" className={`block italic ${link}`}>
+                      {h.name}
+                    </a>
+                  ))}
+                </>
+              )}
             </>
           ) : (
             soon("We’ll have a hotel room block — details to come.")

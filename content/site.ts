@@ -15,8 +15,9 @@ export const site = {
   // RSVPify form, opened by the RSVP button on the RSVP tab (takes priority over the built-in form
   // and "coming soon"). Set to null to go back to the "coming soon" page.
   rsvpUrl: "https://nickandemma-wedding.rsvpify.com" as string | null,
-  // When RSVPs open on RSVPify, shown in the RSVP instructions
-  rsvpOpensLabel: "January 30, 2027",
+  // When RSVPs open on RSVPify, shown in the RSVP instructions. Leave empty to say RSVPs open
+  // soon, along with the formal invitations, without giving a date.
+  rsvpOpensLabel: "",
   // TBD: set an ISO date (e.g. "2027-04-15") plus label to show the deadline and close the form after it
   rsvpDeadline: null as string | null,
   rsvpDeadlineLabel: "",
@@ -43,8 +44,20 @@ export const site = {
 
   travel: {
     airport: "Fly into Raleigh-Durham International Airport (RDU), about a 25-minute drive from Duke Gardens.",
-    // TBD: there will be a room block; add { name, note, url } entries once it's set up
-    hotels: [] as { name: string; note: string; url: string }[],
+    // Our room block (url: swap in the booking link once it's set up)
+    hotelBlock: {
+      name: "Residence Inn",
+      note: "Near Duke’s East Campus. Booking details to come.",
+      url: "https://maps.google.com/?q=Residence+Inn+near+Duke+East+Campus,+Durham,+NC",
+    } as { name: string; note: string; url: string } | null,
+    // Other places to stay, linked to Google Maps
+    hotels: [
+      { name: "Unscripted Durham", url: "https://maps.google.com/?q=Unscripted+Hotel+Durham,+NC" },
+      { name: "21c Museum Hotel", url: "https://maps.google.com/?q=21c+Museum+Hotel+Durham,+NC" },
+      { name: "The Durham Hotel", url: "https://maps.google.com/?q=The+Durham+Hotel,+Durham,+NC" },
+      { name: "Durham Marriott City Center", url: "https://maps.google.com/?q=Durham+Marriott+City+Center,+Durham,+NC" },
+      { name: "Washington Duke Inn", url: "https://maps.google.com/?q=Washington+Duke+Inn,+Durham,+NC" },
+    ] as { name: string; url: string }[],
     // TBD: null shows "to come"
     parking: null as string | null,
   },
