@@ -471,3 +471,186 @@ main {
     transition: none;
   }
 }
+
+/* ---------- Our Story cover ---------- */
+
+/*
+  Cover row: pointy-top hexagons with a fine white outline, like the story photos, each with its
+  year below. Desktop: one row. Phones: two rows of three on a 7-column half-hex grid, the second
+  row shifted half a hex.
+*/
+.cover-strip {
+  /* shrinks on short screens so the favorites below still start on the first screen */
+  --cw: clamp(110px, min(calc((100vw - 8rem) / 6), 20svh), 190px);
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.cover-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cover-hex {
+  position: relative;
+  display: block;
+  width: var(--cw);
+  height: calc(var(--cw) / 0.866);
+  padding: 0;
+  border: 0;
+  background: #fff;
+  cursor: pointer;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.cover-hex-photo {
+  position: absolute;
+  inset: 1.5px;
+  overflow: hidden;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  transition: filter 300ms ease;
+}
+.cover-hex:hover .cover-hex-photo,
+.cover-hex:focus-visible .cover-hex-photo {
+  filter: brightness(1.08);
+}
+/*
+  Hovered (or, while scrolling, just-lit) cover photo grows; the others shrink a little and move
+  away from it. JS sets --tx/--ty/--s on each .cover-item; .cover-move carries them because the
+  item's own transform belongs to its fade-up animation.
+*/
+.cover-move {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(var(--tx, 0px), var(--ty, 0px));
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1), opacity 550ms ease;
+}
+.cover-move .cover-hex {
+  transform: scale(var(--s, 1));
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* The year steps down out of the way of its grown photo */
+.cover-move .cover-year {
+  transition: opacity 500ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cover-move.is-zoomed .cover-year {
+  transform: translateY(calc(var(--cw) * 0.14));
+}
+.cover-strip.has-zoom .cover-move {
+  opacity: 0.85;
+}
+.cover-strip.has-zoom .cover-move.is-zoomed {
+  position: relative;
+  z-index: 2;
+  opacity: 1;
+}
+/* Year under each cover photo: dim until the scroll reaches it, then lit with a line drawn under */
+.cover-year {
+  position: relative;
+  margin-top: 12px;
+  padding: 0 0 5px 0.35em;
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  opacity: 0.5;
+  transition: opacity 500ms ease;
+}
+.cover-year::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cover-year.is-lit {
+  opacity: 1;
+}
+.cover-year.is-lit::after {
+  transform: scaleX(1);
+}
+@media (max-width: 767px) {
+  .cover-strip {
+    --cw: calc((100vw - 3rem) / 3.5);
+    display: grid;
+    grid-template-columns: repeat(7, calc(var(--cw) / 2));
+    gap: 0;
+  }
+  .cover-item {
+    grid-column: span 2;
+  }
+  .cover-item:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .cover-item:nth-child(n + 4) {
+    margin-top: 10px;
+  }
+  .cover-hex {
+    width: calc(var(--cw) - 5px);
+    height: calc((var(--cw) - 5px) / 0.866);
+  }
+  .cover-year {
+    margin-top: 8px;
+    font-size: 0.65rem;
+  }
+}
+
+/* Darker full-width layers on Our Story (the cover and the story), with the favorites between them
+   on the page color. Things inside that use the page color, like caption boxes, follow the layer. */
+.dark-layer {
+  --paper: #134b4b;
+  background: var(--paper);
+}
+
+/* Cover pieces fade up in turn on load (each sets its own animation-delay) */
+.fade-up {
+  animation: fade-up 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sections fade in (and up) as they scroll into view; see Reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Photo grids only fade, so their tiles' measured positions never shift */
+.reveal-still {
+  transform: none;
+}
+.reveal.is-shown {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .cover-year,
+  .cover-year::after {
+    transition: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}

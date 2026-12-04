@@ -131,6 +131,8 @@ export function introLayout(n: number, width: number, maxHeight: number, feature
   for (let cols = 3; cols < 24 && !g.fits; ) g = fit(++cols);
   const wider = fit(g.cols + 1);
   if ((g.cols - g.last) % 2 === 1 && (wider.cols - wider.last) % 2 === 0) g = wider;
+  // A lone photo on the last row looks stray; one more column usually avoids it
+  else if (g.last === 1 && g.rows > 1 && wider.last > 1) g = wider;
 
   const h = g.w * 0.866;
   const cells: Cell[] = Array.from({ length: n }, (_, i) => {

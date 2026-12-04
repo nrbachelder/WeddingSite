@@ -309,8 +309,7 @@
     "caption": "Nick’s 21st birthday!",
     "image": "/timeline/24-nick-s-21st-birthday.webp",
     "focal": "50% 60%",
-    "alt": "Nick’s 21st birthday!",
-    "featured": 15
+    "alt": "Nick’s 21st birthday!"
   },
   {
     "id": "our-first-gig",
@@ -955,6 +954,14 @@
     "alt": "Running East Campus"
   },
   {
+    "id": "duke-football",
+    "date": "2026",
+    "title": "Duke football",
+    "caption": "Duke football with Mike",
+    "image": "/timeline/p2-09-duke-football.webp",
+    "alt": "Duke football with Mike"
+  },
+  {
     "id": "trip-to-la",
     "date": "2026",
     "title": "Trip to LA",
@@ -1014,13 +1021,5 @@
     "caption": "Weekly runs together!",
     "image": "/timeline/68-weekly-runs.webp",
     "alt": "Weekly runs together!"
-  },
-  {
-    "id": "duke-football",
-    "date": "September 2026",
-    "title": "Duke football",
-    "caption": "Duke football with Mike",
-    "image": "/timeline/p2-09-duke-football.webp",
-    "alt": "Duke football with Mike"
   }
 ]

@@ -37,16 +37,19 @@ type Props = {
   /** Fixed cluster shape instead of a wrapping grid, e.g. [1, 2, 1] */
   columns?: number[];
   /**
-    Our Story: start as a compact photo honeycomb that unfolds on the first scroll/tap into a
-    path down the page (a zigzag on phones, rows winding back and forth on desktop),
-    each photo with an outline caption box
+    Our Story photos: a path down the page (a zigzag on phones, rows winding back and forth on
+    desktop), each photo with an outline caption box. With `overview`, instead every photo packed
+    into one compact honeycomb that stays put (tap a photo to jump to it in the path).
   */
   timeline?: boolean;
+  overview?: boolean;
   /**
-    Timeline: photos (by index, best first) that lead the intro honeycomb, filling its top row on
+    Overview: photos (by index, best first) that lead the honeycomb, filling its top row on
     desktop and top two rows on phones; the rest follow in index order
   */
   featured?: number[];
+  /** Path: scroll so photo i is the zoomed one; a new key repeats the jump */
+  jump?: { i: number; key: number } | null;
   /** Caption shown in the zoomed photo's caption box */
   renderCaption?: (i: number) => ReactNode;
   className?: string;
@@ -74,7 +77,9 @@ export default function HoneycombGrid({
   withFillers = false,
   columns,
   timeline = false,
+  overview = false,
   featured = NONE,
+  jump = null,
   renderCaption,
   className = "",
   tint,
@@ -92,13 +97,6 @@ export default function HoneycombGrid({
   // Filler colors are shuffled per visit; picked after mount so server and client HTML match
   const [seed, setSeed] = useState(0);
   const band = useRef<HTMLDivElement>(null);
-  const [introDone, setIntroDone] = useState(false);
-  // The tap that unfolds the intro shouldn't also open a photo
-  const swallowClick = useRef(false);
-  // Photo tapped in the intro: once the timeline unfolds, scroll to that photo's place in it
-  const jumpTo = useRef<number | null>(null);
-  // While that scroll runs, passing the very top must not bring the intro back
-  const jumping = useRef(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 767px)");
@@ -123,13 +121,14 @@ export default function HoneycombGrid({
     };
   }, []);
 
-  const intro = timeline && !introDone;
+  const intro = timeline && overview;
   const path = useMemo(() => windingLayout(count, size.width || 1200, size.vh), [count, size.width, size.vh]);
   const { cells, w, height } = useMemo(() => {
     if (timeline) {
       if (!intro || mobile) return path;
-      // Desktop intro: featured photos fill the separate top row, the rest follow in order
-      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh - size.top - 24), featured.length);
+      // Desktop overview: featured photos fill the top row, the rest follow in order. It fits most
+      // of a screen, leaving room for the section heading.
+      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh - 200), featured.length);
       const order = introSequence(count, featured, g.top);
       const cells = g.cells.map((c, s) => ({ ...c, i: order[s] }));
       return { cells, w: g.w, height: Math.max(...g.cells.map((c) => c.y)) + g.w * 0.866 };
@@ -145,23 +144,24 @@ export default function HoneycombGrid({
     return { ...g, slotOf };
   }, [count, featured]);
 
-  // Leave the intro on the first real scroll, and bring it back whenever the page returns to the
-  // very top. (A tap-unfold at the top fires no scroll event, so it stays unfolded until scrolled.)
+  /*
+    Desktop path: which photo is zoomed follows how far the page has scrolled through the path,
+    from when its top nears the top of the screen (start) to the bottom of the page (end).
+    A scan line sweeps the path top to bottom over that range; each row is stepped through in
+    path order as the line crosses it. The line runs a quarter row ahead (eased in at the start)
+    so a row's last photo is reached before it scrolls off.
+  */
+  const scrollRange = () => {
+    const bandTop = outer.current!.getBoundingClientRect().top + window.scrollY;
+    const start = Math.max(0, bandTop - window.innerHeight * 0.35);
+    const end = Math.max(start + 1, document.documentElement.scrollHeight - window.innerHeight);
+    return { start, end };
+  };
+
+  // Scroll so photo i is the zoomed one, using the same geometry the scroll handler uses
   useEffect(() => {
-    if (!timeline) return;
-    const onScroll = () => {
-      if (window.scrollY > 8) setIntroDone(true);
-      else if (window.scrollY <= 2 && !jumping.current) setIntroDone(false);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [timeline]);
-  // After a tap on an intro photo unfolds the timeline, scroll so that photo is the zoomed one,
-  // using the same geometry the scroll handler below uses to pick the zoomed photo
-  useEffect(() => {
-    const i = jumpTo.current;
-    if (intro || i === null || !band.current) return;
-    jumpTo.current = null;
+    if (!jump || !band.current || overview) return;
+    const { i } = jump;
     let top: number;
     if (mobile) {
       // Phones zoom the photo nearest the middle of the screen: center photo i's zigzag spot
@@ -170,25 +170,20 @@ export default function HoneycombGrid({
       const bandTop = band.current.getBoundingClientRect().top + window.scrollY;
       top = bandTop + i * 0.75 * h + h / 2 - window.innerHeight / 2;
     } else {
-      // Desktop: invert the scan line (see measure) to land in the middle of photo i's step
+      // Desktop: invert the scan line to land in the middle of photo i's step
       const row = Math.floor(i / path.perRow);
       const inRow = Math.min(path.perRow, count - row * path.perRow);
       const scan = (row + ((i % path.perRow) + 0.5) / inRow) * path.pitch;
       const line = scan >= path.pitch / 2 ? scan - path.pitch / 4 : scan / 2;
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      top = (line / path.height) * scrollable;
+      const { start, end } = scrollRange();
+      top = start + (line / path.height) * (end - start);
     }
-    jumping.current = true;
-    const done = setTimeout(() => (jumping.current = false), 2000);
     window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
-    return () => {
-      clearTimeout(done);
-      jumping.current = false;
-    };
-  }, [intro, mobile, count, path]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only a new jump request scrolls
+  }, [jump]);
 
-  // Tiles take 750ms to glide between the intro and the zigzag, and offset* reads their in-between
-  // spots, so the zoom is laid out again once they arrive
+  // Tiles take 750ms to glide to new spots (e.g. after a resize), and offset* reads their
+  // in-between spots, so the zoom is laid out again once they arrive
   const [settled, setSettled] = useState(0);
   useEffect(() => {
     const t = setTimeout(() => setSettled((n) => n + 1), 800);
@@ -205,12 +200,6 @@ export default function HoneycombGrid({
       frame = 0;
       // How far the pinned grid has been scrolled through
       const progress = span > 0 ? Math.min(1, Math.max(0, (stickTop - outer.current!.getBoundingClientRect().top) / span)) : 0;
-      if (intro) {
-        // Nothing is zoomed while the intro honeycomb is showing
-        prev = -1;
-        setFocused(null);
-        return;
-      }
       let next = 0;
       if (mobile) {
         const mid = window.innerHeight / 2;
@@ -224,12 +213,9 @@ export default function HoneycombGrid({
           }
         });
       } else if (timeline) {
-        // A scan line sweeps the path top to bottom as the page scrolls top to bottom, so the first
-        // photo is zoomed right after the intro unfolds and the last one at the bottom of the page.
-        // Each row is stepped through in path order as the line crosses it. The line runs a quarter
-        // row ahead (eased in from the top) so a row's last photo is reached before it scrolls off.
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-        const line = (scrollable > 0 ? window.scrollY / scrollable : 0) * height;
+        // See scrollRange: the scan line's place in the path
+        const { start, end } = scrollRange();
+        const line = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start))) * height;
         const scan = (line + Math.min(line, path.pitch / 4)) / path.pitch;
         const rows = Math.ceil(count / path.perRow);
         const row = Math.min(rows - 1, Math.max(0, Math.floor(scan)));
@@ -251,7 +237,7 @@ export default function HoneycombGrid({
       if (!frame) frame = requestAnimationFrame(measure);
     };
     measure();
-    // After the intro unfolds, re-measure once tiles have reached their new spots
+    // Re-measure once tiles have reached their spots
     const settle = setTimeout(measure, 750);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
@@ -338,13 +324,6 @@ export default function HoneycombGrid({
             } as CSSProperties
           }
           onMouseLeave={() => setHovered(null)}
-          onPointerDownCapture={(e) => {
-            if (!intro) return;
-            swallowClick.current = true;
-            const tile = (e.target as HTMLElement).closest<HTMLElement>(".slot[data-i]");
-            jumpTo.current = tile ? Number(tile.dataset.i) : null;
-            setIntroDone(true);
-          }}
         >
           {cells.map((cell) => {
             const pos = { "--x": `${cell.x}px`, "--y": `${cell.y}px` };
@@ -382,29 +361,19 @@ export default function HoneycombGrid({
                   onFocus={() => setHovered(i)}
                   onBlur={() => setHovered(null)}
                   onClick={() => {
-                    if (swallowClick.current) {
-                      swallowClick.current = false;
-                      return;
-                    }
                     if (onSelect) onSelect(i);
                     else setHovered(i);
                   }}
                 >
                   {renderTile(i, path.w)}
                 </Tile>
-                {timeline && renderCaption && (
+                {timeline && !overview && renderCaption && (
                   <div
                     data-cap={i}
                     aria-hidden
                     className={`mcap ${i % 2 ? "lane-b" : "lane-a"} ${isActive} ${isShown}`}
                     style={{ ...pos, "--i": i, "--odd": i % 2, "--tint": "#ffffff" } as CSSProperties}
-                    onClick={() => {
-                      if (swallowClick.current) {
-                        swallowClick.current = false;
-                        return;
-                      }
-                      onSelect?.(i);
-                    }}
+                    onClick={() => onSelect?.(i)}
                   >
                     {renderCaption(i)}
                   </div>
