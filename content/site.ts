@@ -52,7 +52,6 @@ export const site = {
     } as { name: string; note: string; url: string } | null,
     // Other places to stay, linked to Google Maps
     hotels: [
-      { name: "Unscripted Durham", url: "https://maps.google.com/?q=Unscripted+Hotel+Durham,+NC" },
       { name: "21c Museum Hotel", url: "https://maps.google.com/?q=21c+Museum+Hotel+Durham,+NC" },
       { name: "The Durham Hotel", url: "https://maps.google.com/?q=The+Durham+Hotel,+Durham,+NC" },
       { name: "Durham Marriott City Center", url: "https://maps.google.com/?q=Durham+Marriott+City+Center,+Durham,+NC" },
