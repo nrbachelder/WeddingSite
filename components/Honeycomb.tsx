@@ -5,13 +5,14 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { newestFirst, tintFor, type Moment } from "@/lib/timeline";
 import HoneycombGrid from "./HoneycombGrid";
 import Lightbox from "./Lightbox";
+import PhotoWeb from "./PhotoWeb";
 import Reveal from "./Reveal";
 
 /*
   Our Story, top to bottom:
   - the cover: a row of photos (`cover` ids, oldest to newest, ending with the engagement)
-  - "Our story & our people": every photo in one web (our favorites first), which unfolds into
-    the timeline of every photo, newest to oldest, as it scrolls into view
+  - "Our story & our people": every photo in one still web (our favorites first), then the
+    timeline of every photo, newest to oldest, each with its caption
   Tapping any photo opens its card.
 */
 export default function Honeycomb({ moments: source, cover = [] }: { moments: Moment[]; cover?: string[] }) {
@@ -131,13 +132,19 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
           <Divider />
           <h2 className="font-light text-base text-balance uppercase tracking-[0.25em] sm:text-2xl sm:tracking-[0.3em]">Our story &amp; our people</h2>
         </Reveal>
-        {/* Every photo in one web (favorites first) that unfolds into the timeline as it scrolls */}
+        {/* Every photo in one web (favorites first), then the timeline below it */}
+        <PhotoWeb
+          count={moments.length}
+          featured={favorites}
+          label={(i) => `${moments[i].date}: ${moments[i].title}. Open photo.`}
+          onSelect={(i) => setOpen({ list: allPhotos, at: i })}
+          renderTile={(i, w) => photo(moments[i], `(max-width: 767px) 12vw, ${Math.ceil(w * 1.5)}px`, true)}
+        />
+        <div className="mt-16 sm:mt-24" />
         <HoneycombGrid
           count={moments.length}
           target={215}
           timeline
-          overview
-          featured={favorites}
           renderCaption={(i) => (
             <>
               {moments[i].date && <span className="text-[0.62rem] uppercase tracking-[0.18em]">{moments[i].date}</span>}

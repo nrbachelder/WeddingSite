@@ -239,10 +239,6 @@ main {
       clip-path 420ms var(--ease) 260ms,
       transform 550ms var(--ease);
   }
-  .band-intro .mcap {
-    opacity: 0;
-    pointer-events: none;
-  }
   /* Line + dot from the photo's edge to the box: the dot pops, then the line draws toward the box */
   .band-timeline .mcap::before,
   .band-timeline .mcap::after {
@@ -437,11 +433,6 @@ main {
   .mcap {
     display: flex;
   }
-  .band-intro .mcap {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 150ms var(--ease);
-  }
   .info-face {
     padding: 0 13%;
   }
@@ -591,48 +582,49 @@ main {
 }
 
 /*
-  Our Story web -> path (see HoneycombGrid): each photo sits at its path spot, and --m (1 = web,
-  0 = path) moves it by its offset to its web spot (--dx/--dy) and scales it to its web size (--k).
-  --m is a registered number, so it animates as a whole when the band switches between the web
-  (.is-web) and the path; each photo moves in its own staggered stretch of that (--s0), and the
-  photos follow --m directly while it runs.
+  Our Story web: every photo in one still honeycomb (see PhotoWeb), each with the same fine white
+  outline as the timeline photos. Flat-top on desktop, pointy-top on phones. Nothing moves.
 */
-@property --m {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
+.photo-web {
+  position: relative;
+  width: 100%;
 }
-.band-timeline {
-  --m: 0;
-  /* MORPH_MS in HoneycombGrid */
-  transition: --m 2000ms cubic-bezier(0.45, 0, 0.25, 1);
+.web-tile {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  background: #ffffff;
+  --cut: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  clip-path: var(--cut);
+  transform: scale(0.97);
 }
-.band-timeline.is-web {
-  --m: 1;
+.web-tile img {
+  --ring-w: 1px;
+  clip-path: polygon(
+    calc(25% + var(--ring-w) * 0.577) var(--ring-w),
+    calc(75% - var(--ring-w) * 0.577) var(--ring-w),
+    calc(100% - var(--ring-w) * 1.155) 50%,
+    calc(75% - var(--ring-w) * 0.577) calc(100% - var(--ring-w)),
+    calc(25% + var(--ring-w) * 0.577) calc(100% - var(--ring-w)),
+    calc(var(--ring-w) * 1.155) 50%
+  );
 }
-.band-timeline .slot {
-  /* This photo's own progress: starts at --s0, takes 0.4 of the unfold (MORPH_STAGGER), eased */
-  --t: clamp(0, (1 - var(--m, 0) - var(--s0, 0)) / 0.4, 1);
-  --mm: calc(1 - var(--t) * var(--t) * (3 - 2 * var(--t)));
-  transform: translate(calc(var(--dx, 0px) * var(--mm)), calc(var(--dy, 0px) * var(--mm)))
-    translate(var(--tx, 0px), var(--ty, 0px)) scale(calc(var(--s, 0.97) * (1 + (var(--k, 1) - 1) * var(--mm))));
-}
-.band-timeline.band-intro .slot {
-  transition: opacity 550ms var(--ease);
-}
-/* Photos whose path spot is off screen at the end don't travel: they stay in the web, shrinking
-   a little and fading out (in staggered turns, see --s0). Once unfolded they move to their path
-   spot unseen, then fade back in there. */
-.band-timeline.band-intro .slot.far {
-  transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(calc(var(--k, 1) * (0.7 + 0.3 * var(--mm))));
-  opacity: var(--mm);
-  transition: none;
-}
-.band-timeline .slot.far {
-  transition:
-    transform 550ms var(--ease),
-    opacity 400ms var(--ease) 600ms,
-    z-index 0s linear 550ms;
+@media (max-width: 767px) {
+  .web-tile {
+    --cut: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  }
+  .web-tile img {
+    clip-path: polygon(
+      50% var(--ring-w),
+      calc(100% - var(--ring-w)) calc(25% + var(--ring-w) / 2),
+      calc(100% - var(--ring-w)) calc(75% - var(--ring-w) / 2),
+      50% calc(100% - var(--ring-w)),
+      var(--ring-w) calc(75% - var(--ring-w) / 2),
+      var(--ring-w) calc(25% + var(--ring-w) / 2)
+    );
+  }
 }
 
 /* Photo cards slide in from the side they came from (prev/next buttons, arrow keys or a swipe) */
@@ -691,9 +683,6 @@ main {
   .card-in-right,
   .card-in-left {
     animation: none;
-  }
-  .band-timeline {
-    transition: none;
   }
   .fade-up {
     animation: none;

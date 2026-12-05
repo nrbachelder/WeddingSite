@@ -233,3 +233,10 @@ export function mobileIntroLayout(count: number, featured = 0) {
   });
   return { photos, rows: rows.length, wide, top: Math.min(featured, wide * 2 - 1, count) };
 }
+
+// Web reading order: the first `top` featured photos, then every other photo in index order
+export function introSequence(count: number, featured: number[], top: number) {
+  const lead = featured.slice(0, top);
+  const skip = new Set(lead);
+  return [...lead, ...Array.from({ length: count }, (_, i) => i).filter((i) => !skip.has(i))];
+}
