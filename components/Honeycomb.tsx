@@ -15,7 +15,9 @@ import Reveal from "./Reveal";
   Tapping any photo opens its card.
 */
 export default function Honeycomb({ moments: source, cover = [] }: { moments: Moment[]; cover?: string[] }) {
-  const [open, setOpen] = useState<number | null>(null);
+  // The open card and the slideshow it belongs to (indices into moments): the cover photos have
+  // their own slideshow of just those six; every other photo steps through the whole story
+  const [open, setOpen] = useState<{ list: number[]; at: number } | null>(null);
   const moments = useMemo(() => newestFirst(source), [source]);
   // Favorites (indices into moments), best first by their "featured" rank
   const favorites = useMemo(
@@ -27,6 +29,7 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         .map((x) => x.i),
     [moments, cover],
   );
+  const allPhotos = useMemo(() => moments.map((_, i) => i), [moments]);
   const coverPhotos = useMemo(() => cover.map((id) => moments.findIndex((m) => m.id === id)).filter((i) => i >= 0), [moments, cover]);
   // Cover years light up in order, oldest first, over the first half screen of scrolling
   // ...and while they do, the photo whose year just lit up is enlarged (hover takes over)
@@ -112,7 +115,7 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
                 type="button"
                 aria-label={`${moments[i].title}. Open photo.`}
                 className="cover-hex"
-                onClick={() => setOpen(i)}
+                onClick={() => setOpen({ list: coverPhotos, at: k })}
               >
                 <span className="cover-hex-photo">{photo(moments[i], "(max-width: 767px) 34vw, 220px", false)}</span>
               </button>
@@ -143,12 +146,19 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
           )}
           tint={(i) => tintFor(i + 3)}
           label={(i) => `${moments[i].date}: ${moments[i].title}. Open photo.`}
-          onSelect={setOpen}
+          onSelect={(i) => setOpen({ list: allPhotos, at: i })}
           renderTile={(i, w) => photo(moments[i], `(max-width: 767px) 50vw, ${Math.ceil(w * 1.3)}px`, true)}
         />
       </section>
 
-      {open !== null && <Lightbox moments={moments} index={open} onChange={setOpen} onClose={() => setOpen(null)} />}
+      {open && (
+        <Lightbox
+          moments={open.list.map((i) => moments[i])}
+          index={open.at}
+          onChange={(at) => setOpen({ ...open, at })}
+          onClose={() => setOpen(null)}
+        />
+      )}
     </>
   );
 }

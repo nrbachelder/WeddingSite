@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Moment } from "@/lib/timeline";
 
 type Props = {
@@ -13,8 +13,31 @@ type Props = {
 
 export default function Lightbox({ moments, index, onChange, onClose }: Props) {
   const m = moments[index];
-  const prev = () => onChange((index - 1 + moments.length) % moments.length);
-  const next = () => onChange((index + 1) % moments.length);
+  // Which way the new card slides in from: 1 = from the right (next), -1 = from the left (prev)
+  const [dir, setDir] = useState(0);
+  const prev = () => {
+    setDir(-1);
+    onChange((index - 1 + moments.length) % moments.length);
+  };
+  const next = () => {
+    setDir(1);
+    onChange((index + 1) % moments.length);
+  };
+  // Swipe left/right on the card for next/prev (a mostly sideways drag of at least 50px)
+  const touch = useRef<{ x: number; y: number } | null>(null);
+  const onTouchStart = (e: React.TouchEvent) => {
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touch.current;
+    touch.current = null;
+    if (!start || moments.length < 2) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (dx < 0) next();
+    else prev();
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -39,8 +62,13 @@ export default function Lightbox({ moments, index, onChange, onClose }: Props) {
       onClick={onClose}
     >
       <div
-        className="relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden bg-paper shadow-2xl"
+        key={m.id}
+        className={`relative flex max-h-full w-full max-w-3xl flex-col overflow-hidden bg-paper shadow-2xl ${
+          dir > 0 ? "card-in-right" : dir < 0 ? "card-in-left" : ""
+        }`}
         onClick={(e) => e.stopPropagation()}
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
       >
         <div className="relative aspect-[4/3] w-full shrink bg-[#f3ebe8]">
           {m.image ? (
