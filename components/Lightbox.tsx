@@ -89,8 +89,15 @@ export default function Lightbox({ moments, index, onChange, onClose }: Props) {
             <button onClick={next} className="hover:text-ink">NEXT →</button>
           </div>
         </div>
-        <button onClick={onClose} aria-label="Close" className="absolute right-3 top-2 text-3xl leading-none text-ink/70 hover:text-ink">
-          ×
+        {/* Close: a dark round button so it shows up over any photo */}
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-white shadow-md backdrop-blur-sm transition hover:bg-black/75"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          </svg>
         </button>
       </div>
     </div>
