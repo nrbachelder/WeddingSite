@@ -20,6 +20,11 @@ function fisheye(dist: number) {
 }
 
 const NONE: number[] = [];
+// How long the photo web takes to unfold into the path (matches --m's transition in globals.css)
+const MORPH_MS = 2000;
+// Each photo moves during its own part of the unfold, starting between 0 and this share of the way
+// in (see --s0); it then takes the rest, 1 - MORPH_STAGGER, to arrive (globals.css)
+const MORPH_STAGGER = 0.6;
 
 // Intro reading order: the first `top` featured photos, then every other photo in index order
 function introSequence(count: number, featured: number[], top: number) {
@@ -122,43 +127,12 @@ export default function HoneycombGrid({
     };
   }, []);
 
-  /*
-    Web -> path: unfold once the grid's top has scrolled into the top quarter of the screen, fold
-    back once it's below 40% (the gap keeps it from flickering). The grid keeps the path's full
-    height the whole time, so the page never changes length or jumps under the reader.
-  */
-  const [unfolded, setUnfolded] = useState(false);
-  useEffect(() => {
-    if (!timeline || !overview) return;
-    const check = () => {
-      const top = outer.current?.getBoundingClientRect().top;
-      if (top === undefined) return;
-      const vh = window.innerHeight;
-      setUnfolded((u) => (u ? top <= vh * 0.4 : top < vh * 0.25));
-    };
-    check();
-    window.addEventListener("scroll", check, { passive: true });
-    window.addEventListener("resize", check);
-    return () => {
-      window.removeEventListener("scroll", check);
-      window.removeEventListener("resize", check);
-    };
-  }, [timeline, overview]);
-  const intro = timeline && overview && !unfolded;
+  const morph = timeline && overview;
   const path = useMemo(() => windingLayout(count, size.width || 1200, size.vh), [count, size.width, size.vh]);
-  const { cells, w, height } = useMemo(() => {
-    if (timeline) {
-      if (!intro || mobile) return path;
-      // Desktop web: featured photos fill the top row, the rest follow in order. It fits in the
-      // screen below the point where it unfolds (its top at 25% of the screen).
-      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh * 0.75 - 24), featured.length);
-      const order = introSequence(count, featured, g.top);
-      const cells = g.cells.map((c, s) => ({ ...c, i: order[s] }));
-      // Keeps the path's height (see unfolded above)
-      return { cells, w: g.w, height: path.height };
-    }
-    return buildLayout(count, size.width || 1200, size.vh - 140, target, withFillers, columns, seed);
-  }, [timeline, intro, mobile, path, count, size, target, withFillers, columns, seed, featured]);
+  const { cells, w, height } = useMemo(
+    () => (timeline ? path : buildLayout(count, size.width || 1200, size.vh - 140, target, withFillers, columns, seed)),
+    [timeline, path, count, size, target, withFillers, columns, seed],
+  );
   const pinned = zoomOnScroll && !timeline;
   // Phones: slot of each photo in the intro honeycomb (featured block first)
   const mobileIntro = useMemo(() => {
@@ -167,6 +141,76 @@ export default function HoneycombGrid({
     introSequence(count, featured, g.top).forEach((i, s) => (slotOf[i] = s));
     return { ...g, slotOf };
   }, [count, featured]);
+
+  /*
+    Web -> path. Tiles always sit at their path spots; each also gets the offset (--dx/--dy, center
+    to center) and size ratio (--k) of its spot in the web, and --m on the band (1 = web, 0 = path)
+    blends between the two with transforms only. Once the grid's top scrolls up past 25% of the
+    screen, --m animates to 0 on its own over MORPH_MS (a CSS transition), and back to 1 once it's
+    below 40% again (the gap keeps it from flickering). The grid keeps the path's height
+    throughout, so the page never changes length under the reader.
+  */
+  const webSpots = useMemo(() => {
+    if (!morph || !size.width) return null;
+    // far: the photo's path spot is below the screen when the unfold ends (the path's top is then
+    // 25% down), so instead of travelling there it fades out in place in the web
+    const spots: { dx: number; dy: number; k: number; far: boolean }[] = [];
+    const seen = size.vh * 0.75;
+    if (mobile) {
+      // Phones (see globals.css): path photos are 44vw wide, zigzagging left/right; the web packs
+      // mobileIntro.wide hexes across the band
+      const B = size.width;
+      const pw = 0.44 * window.innerWidth;
+      const ph = pw / 0.866;
+      const iw = B / mobileIntro.wide;
+      const ih = iw / 0.866;
+      for (let i = 0; i < count; i++) {
+        const spot = mobileIntro.photos[mobileIntro.slotOf[i]];
+        const px = (i % 2) * (B - pw) + pw / 2;
+        const py = i * 0.75 * ph + ph / 2;
+        spots[i] = { dx: spot.ix * iw + iw / 2 - px, dy: spot.iy * 0.75 * ih + ih / 2 - py, k: iw / pw, far: py > seen };
+      }
+    } else {
+      // Desktop: the web fits the screen below where it starts unfolding (25% down)
+      const g = introLayout(count, size.width, Math.max(300, size.vh * 0.75 - 24), featured.length);
+      const order = introSequence(count, featured, g.top);
+      const ph = path.w * 0.866;
+      g.cells.forEach((c, s) => {
+        const i = order[s];
+        const p = path.cells[i];
+        const py = p.y + ph / 2;
+        spots[i] = { dx: c.x + g.w / 2 - (p.x + path.w / 2), dy: c.y + (g.w * 0.866) / 2 - py, k: g.w / path.w, far: py > seen };
+      });
+    }
+    return spots;
+  }, [morph, mobile, size, count, featured, mobileIntro, path]);
+  const [web, setWeb] = useState(morph);
+  useEffect(() => {
+    if (!morph) return;
+    const check = () => {
+      const top = outer.current?.getBoundingClientRect().top;
+      if (top === undefined) return;
+      const vh = window.innerHeight;
+      setWeb((w) => (w ? top >= vh * 0.25 : top > vh * 0.4));
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [morph]);
+  // True until the photos have fully reached the path: no zoom, captions, or hover meanwhile
+  const [intro, setIntro] = useState(morph);
+  useEffect(() => {
+    if (web) {
+      setIntro(true);
+      return;
+    }
+    const t = setTimeout(() => setIntro(false), MORPH_MS);
+    return () => clearTimeout(t);
+  }, [web]);
 
   /*
     Desktop path: which photo is zoomed follows how far the page has scrolled through the path,
@@ -274,7 +318,7 @@ export default function HoneycombGrid({
     };
   }, [zoomOnScroll, mobile, timeline, span, stickTop, count, height, intro, path.pitch, path.perRow]);
 
-  const active = hovered ?? focused;
+  const active = intro ? null : (hovered ?? focused);
   const Tile = (onSelect ? "button" : "div") as "button";
 
   // Grow the active tile and shrink/push the rest away from it. Uses offset* geometry, which
@@ -332,22 +376,24 @@ export default function HoneycombGrid({
   }, [active, cells, mobile, size, settled]);
 
   return (
-    <div ref={outer} className="relative" style={{ height: mobile ? undefined : height + span }}>
+    <div
+      ref={outer}
+      className="relative"
+      style={{ height: mobile ? undefined : height + span }}
+    >
       <div
         className={pinned ? "md:sticky" : ""}
         style={{ top: stickTop }}
       >
         <div
           ref={band}
-          className={`band ${timeline ? "band-timeline" : ""} ${intro ? "band-intro" : ""} ${className}`}
+          className={`band ${timeline ? "band-timeline" : ""} ${intro ? "band-intro" : ""} ${morph && web ? "is-web" : ""} ${className}`}
           data-active={active !== null ? "" : undefined}
           style={
             {
               "--w": `${w}px`,
               "--band-h": `${height}px`,
               "--n": count,
-              "--irows": mobileIntro.rows,
-              "--iwide": mobileIntro.wide,
               visibility: size.width ? "visible" : "hidden",
             } as CSSProperties
           }
@@ -368,8 +414,12 @@ export default function HoneycombGrid({
               "--odd": i % 2,
               "--mx": cell.mx,
               "--my": cell.my,
-              "--ix": mobileIntro.photos[mobileIntro.slotOf[i]]?.ix,
-              "--iy": mobileIntro.photos[mobileIntro.slotOf[i]]?.iy,
+              "--dx": webSpots ? `${webSpots[i].dx}px` : undefined,
+              "--dy": webSpots ? `${webSpots[i].dy}px` : undefined,
+              "--k": webSpots?.[i].k,
+              // When this photo starts leaving the web (share of the unfold): the end of the path
+              // first, the top of the path last, so the web melts away and the first rows settle
+              "--s0": webSpots ? (MORPH_STAGGER * (1 - i / Math.max(1, count - 1))).toFixed(3) : undefined,
               "--tile": tint(i),
               "--ring": "#ffffff",
             } as CSSProperties;
@@ -383,7 +433,7 @@ export default function HoneycombGrid({
                   type={onSelect ? "button" : undefined}
                   tabIndex={onSelect ? undefined : 0}
                   aria-label={onSelect ? label?.(i) : undefined}
-                  className={`slot hex ${isActive}`}
+                  className={`slot hex ${isActive} ${webSpots?.[i].far ? "far" : ""}`}
                   style={vars}
                   onMouseMove={() => hovered !== i && setHovered(i)}
                   onFocus={() => setHovered(i)}
