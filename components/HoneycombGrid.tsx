@@ -145,17 +145,17 @@ export default function HoneycombGrid({
   /*
     Web -> path. Tiles always sit at their path spots; each also gets the offset (--dx/--dy, center
     to center) and size ratio (--k) of its spot in the web, and --m on the band (1 = web, 0 = path)
-    blends between the two with transforms only. Once the grid's top scrolls up past 25% of the
+    blends between the two with transforms only. Once the grid's top scrolls up past 45% of the
     screen, --m animates to 0 on its own over MORPH_MS (a CSS transition), and back to 1 once it's
-    below 40% again (the gap keeps it from flickering). The grid keeps the path's height
+    below 60% again (the gap keeps it from flickering). The grid keeps the path's height
     throughout, so the page never changes length under the reader.
   */
   const webSpots = useMemo(() => {
     if (!morph || !size.width) return null;
     // far: the photo's path spot is below the screen when the unfold ends (the path's top is then
-    // 25% down), so instead of travelling there it fades out in place in the web
+    // 45% down), so instead of travelling there it fades out in place in the web
     const spots: { dx: number; dy: number; k: number; far: boolean }[] = [];
-    const seen = size.vh * 0.75;
+    const seen = size.vh * 0.55;
     if (mobile) {
       // Phones (see globals.css): path photos are 44vw wide, zigzagging left/right; the web packs
       // mobileIntro.wide hexes across the band
@@ -171,7 +171,7 @@ export default function HoneycombGrid({
         spots[i] = { dx: spot.ix * iw + iw / 2 - px, dy: spot.iy * 0.75 * ih + ih / 2 - py, k: iw / pw, far: py > seen };
       }
     } else {
-      // Desktop: the web fits the screen below where it starts unfolding (25% down)
+      // Desktop: the web fits in three quarters of the screen
       const g = introLayout(count, size.width, Math.max(300, size.vh * 0.75 - 24), featured.length);
       const order = introSequence(count, featured, g.top);
       const ph = path.w * 0.866;
@@ -191,7 +191,7 @@ export default function HoneycombGrid({
       const top = outer.current?.getBoundingClientRect().top;
       if (top === undefined) return;
       const vh = window.innerHeight;
-      setWeb((w) => (w ? top >= vh * 0.25 : top > vh * 0.4));
+      setWeb((w) => (w ? top >= vh * 0.45 : top > vh * 0.6));
     };
     check();
     window.addEventListener("scroll", check, { passive: true });
