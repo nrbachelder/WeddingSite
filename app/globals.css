@@ -423,13 +423,11 @@ main {
     transform: translateY(-50%) scaleX(1);
     transition: transform 260ms var(--ease) 140ms;
   }
-  /* Intro: every photo packed into one compact honeycomb (rows of 5 and 4) */
+  /* Web: every photo packed into one compact honeycomb (rows of --iwide and one fewer). The band
+     keeps the zigzag's height so the page doesn't change length when it unfolds. */
   .band {
-    --iw: calc((100vw - 32px) / 5);
+    --iw: calc((100vw - 32px) / var(--iwide, 5));
     --ih: calc(var(--iw) / 0.866);
-  }
-  .band.band-intro {
-    height: calc((var(--irows) - 1) * 0.75 * var(--ih) + var(--ih));
   }
   .band-intro .slot {
     left: calc(var(--ix) * var(--iw));

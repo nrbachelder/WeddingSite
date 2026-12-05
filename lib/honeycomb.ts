@@ -190,24 +190,25 @@ function columnLayout(columns: number[], width: number, maxHeight: number, targe
 }
 
 /*
-  Mobile intro honeycomb: every photo packed into pointy-top rows alternating 5 and 4 hexes,
-  narrow rows shifted half a hex. The last (partial) row is centered. Rows must keep their
-  half-hex offset to interlock, so a partial row can only sit exactly centered when its spare
-  slots split evenly; if the usual wide-first pattern can't do that, start with a narrow row.
+  Mobile intro honeycomb: every photo packed into pointy-top rows alternating `wide` and wide - 1
+  hexes, narrow rows shifted half a hex. Big sets use more, smaller hexes per row (see
+  introWide) so the whole web fits about half a phone screen. The last (partial) row is centered.
+  Rows must keep their half-hex offset to interlock, so a partial row can only sit exactly
+  centered when its spare slots split evenly; if the usual wide-first pattern can't do that,
+  start with a narrow row.
 
-  `top` is how many featured photos fill the first two rows (5 + 4); they lead the reading order.
+  `top` is how many featured photos fill the first two rows; they lead the reading order.
 */
-export const INTRO_WIDE = 5;
-const MOBILE_FEATURED = INTRO_WIDE * 2 - 1;
+export const introWide = (count: number) => (count > 40 ? 9 : 5);
 
 type IntroRow = { narrow: boolean; n: number };
 
-function introRows(count: number) {
+function introRows(count: number, wide: number) {
   const build = (narrowFirst: boolean) => {
     const rows: IntroRow[] = [];
     for (let left = count, r = 0; left > 0; r++) {
       const narrow = (r % 2 === 1) !== narrowFirst;
-      const n = Math.min(left, INTRO_WIDE - (narrow ? 1 : 0));
+      const n = Math.min(left, wide - (narrow ? 1 : 0));
       rows.push({ narrow, n });
       left -= n;
     }
@@ -215,7 +216,7 @@ function introRows(count: number) {
   };
   const spare = (rows: IntroRow[]) => {
     const last = rows[rows.length - 1];
-    return rows.length ? INTRO_WIDE - (last.narrow ? 1 : 0) - last.n : 0;
+    return rows.length ? wide - (last.narrow ? 1 : 0) - last.n : 0;
   };
   let rows = build(false);
   if (spare(rows) % 2 === 1 && spare(build(true)) % 2 === 0) rows = build(true);
@@ -223,11 +224,12 @@ function introRows(count: number) {
 }
 
 export function mobileIntroLayout(count: number, featured = 0) {
-  const { rows, spare } = introRows(count);
+  const wide = introWide(count);
+  const { rows, spare } = introRows(count, wide);
   const photos: { ix: number; iy: number }[] = [];
   rows.forEach(({ narrow, n }, iy) => {
     const offset = iy === rows.length - 1 ? Math.floor(spare / 2) : 0;
     for (let j = 0; j < n; j++) photos.push({ ix: offset + j + (narrow ? 0.5 : 0), iy });
   });
-  return { photos, rows: rows.length, top: Math.min(featured, MOBILE_FEATURED, count) };
+  return { photos, rows: rows.length, wide, top: Math.min(featured, wide * 2 - 1, count) };
 }

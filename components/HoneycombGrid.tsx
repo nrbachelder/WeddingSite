@@ -38,8 +38,9 @@ type Props = {
   columns?: number[];
   /**
     Our Story photos: a path down the page (a zigzag on phones, rows winding back and forth on
-    desktop), each photo with an outline caption box. With `overview`, instead every photo packed
-    into one compact honeycomb that stays put (tap a photo to jump to it in the path).
+    desktop), each photo with an outline caption box. With `overview`, it starts as every photo
+    packed into one compact honeycomb (the web), which unfolds into the path as the page scrolls
+    into it, and folds back up when scrolled back above it.
   */
   timeline?: boolean;
   overview?: boolean;
@@ -121,17 +122,40 @@ export default function HoneycombGrid({
     };
   }, []);
 
-  const intro = timeline && overview;
+  /*
+    Web -> path: unfold once the grid's top has scrolled into the top quarter of the screen, fold
+    back once it's below 40% (the gap keeps it from flickering). The grid keeps the path's full
+    height the whole time, so the page never changes length or jumps under the reader.
+  */
+  const [unfolded, setUnfolded] = useState(false);
+  useEffect(() => {
+    if (!timeline || !overview) return;
+    const check = () => {
+      const top = outer.current?.getBoundingClientRect().top;
+      if (top === undefined) return;
+      const vh = window.innerHeight;
+      setUnfolded((u) => (u ? top <= vh * 0.4 : top < vh * 0.25));
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
+  }, [timeline, overview]);
+  const intro = timeline && overview && !unfolded;
   const path = useMemo(() => windingLayout(count, size.width || 1200, size.vh), [count, size.width, size.vh]);
   const { cells, w, height } = useMemo(() => {
     if (timeline) {
       if (!intro || mobile) return path;
-      // Desktop overview: featured photos fill the top row, the rest follow in order. It fits most
-      // of a screen, leaving room for the section heading.
-      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh - 200), featured.length);
+      // Desktop web: featured photos fill the top row, the rest follow in order. It fits in the
+      // screen below the point where it unfolds (its top at 25% of the screen).
+      const g = introLayout(count, size.width || 1200, Math.max(300, size.vh * 0.75 - 24), featured.length);
       const order = introSequence(count, featured, g.top);
       const cells = g.cells.map((c, s) => ({ ...c, i: order[s] }));
-      return { cells, w: g.w, height: Math.max(...g.cells.map((c) => c.y)) + g.w * 0.866 };
+      // Keeps the path's height (see unfolded above)
+      return { cells, w: g.w, height: path.height };
     }
     return buildLayout(count, size.width || 1200, size.vh - 140, target, withFillers, columns, seed);
   }, [timeline, intro, mobile, path, count, size, target, withFillers, columns, seed, featured]);
@@ -160,7 +184,7 @@ export default function HoneycombGrid({
 
   // Scroll so photo i is the zoomed one, using the same geometry the scroll handler uses
   useEffect(() => {
-    if (!jump || !band.current || overview) return;
+    if (!jump || !band.current || intro) return;
     const { i } = jump;
     let top: number;
     if (mobile) {
@@ -201,14 +225,9 @@ export default function HoneycombGrid({
       // How far the pinned grid has been scrolled through
       const progress = span > 0 ? Math.min(1, Math.max(0, (stickTop - outer.current!.getBoundingClientRect().top) / span)) : 0;
       let next: number | null = 0;
-      if (mobile && intro) {
-        // Phone overview: step through the photos in reading order while the grid crosses the
-        // screen, from its top reaching 85% of the way down until its bottom passes 25%. None is
-        // zoomed before or after.
-        const r = outer.current!.getBoundingClientRect();
-        const vh = window.innerHeight;
-        const p = (vh * 0.85 - r.top) / (r.height + vh * 0.6);
-        next = p <= 0 || p >= 1 ? null : Math.min(count - 1, Math.floor(p * count));
+      if (intro) {
+        // Nothing is zoomed while the web is showing
+        next = null;
       } else if (mobile) {
         const mid = window.innerHeight / 2;
         let best = Infinity;
@@ -328,6 +347,7 @@ export default function HoneycombGrid({
               "--band-h": `${height}px`,
               "--n": count,
               "--irows": mobileIntro.rows,
+              "--iwide": mobileIntro.wide,
               visibility: size.width ? "visible" : "hidden",
             } as CSSProperties
           }
@@ -375,7 +395,7 @@ export default function HoneycombGrid({
                 >
                   {renderTile(i, path.w)}
                 </Tile>
-                {timeline && !overview && renderCaption && (
+                {timeline && renderCaption && (
                   <div
                     data-cap={i}
                     aria-hidden

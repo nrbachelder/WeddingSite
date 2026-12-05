@@ -10,8 +10,8 @@ import Reveal from "./Reveal";
 /*
   Our Story, top to bottom:
   - the cover: a row of photos (`cover` ids, oldest to newest, ending with the engagement)
-  - our favorite photos of the two of us in one honeycomb (cover photos left out)
-  - "Our story & our people": every photo, shuffled (same order every visit)
+  - "Our story & our people": every photo in one web (our favorites first), which unfolds into
+    the timeline of every photo, newest to oldest, as it scrolls into view
   Tapping any photo opens its card.
 */
 export default function Honeycomb({ moments: source, cover = [] }: { moments: Moment[]; cover?: string[] }) {
@@ -27,26 +27,6 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         .map((x) => x.i),
     [moments, cover],
   );
-  // On phones the favorites also enlarge one by one as they scroll past (desktop: on hover).
-  // Phones show the favorites in rows of 5 and 4, so a few are left out (picked by a fixed shuffle)
-  // to end on a full row and keep the honeycomb symmetrical
-  const [mobile, setMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const update = () => setMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-  const shownFavorites = useMemo(() => {
-    if (!mobile) return favorites;
-    let fit = 0;
-    for (let rows = 1, total = 5; total <= favorites.length; rows++, total += rows % 2 ? 5 : 4) fit = total;
-    const cut = new Set(shuffled(favorites.length, 530).slice(0, favorites.length - fit));
-    return favorites.filter((_, k) => !cut.has(k));
-  }, [favorites, mobile]);
-  // The story in a shuffled order that is the same on every visit (a fixed-seed shuffle)
-  const story = useMemo(() => shuffled(moments.length, 20270530), [moments.length]);
   const coverPhotos = useMemo(() => cover.map((id) => moments.findIndex((m) => m.id === id)).filter((i) => i >= 0), [moments, cover]);
   // Cover years light up in order, oldest first, over the first half screen of scrolling
   // ...and while they do, the photo whose year just lit up is enlarged (hover takes over)
@@ -143,45 +123,28 @@ export default function Honeycomb({ moments: source, cover = [] }: { moments: Mo
         </div>
       </section>
 
-      <section id="favorites" className="pt-10 sm:pt-12">
+      <section id="story" className="pt-16 sm:pt-20">
         <Reveal className="mb-6 text-center sm:mb-8">
-          <Divider />
-          <h2 className="font-light text-base text-balance uppercase tracking-[0.25em] sm:text-2xl sm:tracking-[0.3em]">2017 &ndash; 2027</h2>
-        </Reveal>
-        <Reveal still>
-          <HoneycombGrid
-            count={shownFavorites.length}
-            target={215}
-            timeline
-            overview
-            zoomOnScroll={mobile}
-            tint={(k) => tintFor(k + 3)}
-            label={(k) => `${moments[shownFavorites[k]].title}. Open photo.`}
-            onSelect={(k) => setOpen(shownFavorites[k])}
-            renderTile={(k, w) => photo(moments[shownFavorites[k]], `(max-width: 767px) 25vw, ${Math.ceil(w * 1.4)}px`, false)}
-          />
-        </Reveal>
-      </section>
-
-      <section id="story" className="dark-layer mt-14 -mx-4 px-4 pt-12 pb-[40vh] sm:mt-20 sm:pt-16 md:-mx-8 md:px-8">
-        <Reveal className="mb-10 text-center sm:mb-12">
           <Divider />
           <h2 className="font-light text-base text-balance uppercase tracking-[0.25em] sm:text-2xl sm:tracking-[0.3em]">Our story &amp; our people</h2>
         </Reveal>
+        {/* Every photo in one web (favorites first) that unfolds into the timeline as it scrolls */}
         <HoneycombGrid
           count={moments.length}
           target={215}
           timeline
-          renderCaption={(k) => (
+          overview
+          featured={favorites}
+          renderCaption={(i) => (
             <>
-              {moments[story[k]].date && <span className="text-[0.62rem] uppercase tracking-[0.18em]">{moments[story[k]].date}</span>}
-              <span className="text-xs leading-snug uppercase tracking-[0.08em] md:text-sm md:tracking-[0.2em]">{moments[story[k]].title}</span>
+              {moments[i].date && <span className="text-[0.62rem] uppercase tracking-[0.18em]">{moments[i].date}</span>}
+              <span className="text-xs leading-snug uppercase tracking-[0.08em] md:text-sm md:tracking-[0.2em]">{moments[i].title}</span>
             </>
           )}
-          tint={(k) => tintFor(k + 3)}
-          label={(k) => `${moments[story[k]].date}: ${moments[story[k]].title}. Open photo.`}
-          onSelect={(k) => setOpen(story[k])}
-          renderTile={(k, w) => photo(moments[story[k]], `(max-width: 767px) 50vw, ${Math.ceil(w * 1.3)}px`, true)}
+          tint={(i) => tintFor(i + 3)}
+          label={(i) => `${moments[i].date}: ${moments[i].title}. Open photo.`}
+          onSelect={setOpen}
+          renderTile={(i, w) => photo(moments[i], `(max-width: 767px) 50vw, ${Math.ceil(w * 1.3)}px`, true)}
         />
       </section>
 
@@ -201,22 +164,4 @@ function Divider() {
       <span className="h-px w-14 bg-ink/50 sm:w-20" />
     </div>
   );
-}
-
-// Indices 0..n-1 in a random-looking order that only depends on seed (Fisher-Yates with mulberry32)
-function shuffled(n: number, seed: number) {
-  let a = seed >>> 0;
-  const rand = () => {
-    a = (a + 0x6d2b79f5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-  const order = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  return order;
 }

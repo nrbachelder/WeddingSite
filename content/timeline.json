@@ -962,6 +962,14 @@
     "alt": "Duke football with Mike"
   },
   {
+    "id": "weekly-runs",
+    "date": "2026",
+    "title": "Weekly runs",
+    "caption": "Weekly runs together!",
+    "image": "/timeline/68-weekly-runs.webp",
+    "alt": "Weekly runs together!"
+  },
+  {
     "id": "trip-to-la",
     "date": "2026",
     "title": "Trip to LA",
@@ -1013,13 +1021,5 @@
     "image": "/timeline/67-foster-st.webp",
     "focal": "50% 60%",
     "alt": "A typical day on Foster St."
-  },
-  {
-    "id": "weekly-runs",
-    "date": "Summer 2026",
-    "title": "Weekly runs",
-    "caption": "Weekly runs together!",
-    "image": "/timeline/68-weekly-runs.webp",
-    "alt": "Weekly runs together!"
   }
 ]
