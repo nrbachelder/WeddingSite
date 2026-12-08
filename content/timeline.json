@@ -1025,6 +1025,15 @@
     "alt": "Christmas"
   },
   {
+    "id": "cornhole-champs",
+    "date": "2026",
+    "title": "Cornhole champs",
+    "caption": "Cornhole champs",
+    "image": "/timeline/p4-04-cornhole-champs.webp",
+    "focal": "50% 55%",
+    "alt": "Nick and friends holding the cornhole trophy"
+  },
+  {
     "id": "the-proposal",
     "date": "February 2026",
     "title": "The proposal",
@@ -1155,6 +1164,15 @@
     "alt": "Duke football with Mike"
   },
   {
+    "id": "duke-football-2",
+    "date": "2026",
+    "title": "Duke football",
+    "caption": "Duke football",
+    "image": "/timeline/p4-05-duke-football-2.webp",
+    "focal": "50% 40%",
+    "alt": "Emma and Nick with friends at a Duke football tailgate"
+  },
+  {
     "id": "trip-to-la",
     "date": "2026",
     "title": "Trip to LA",
@@ -1208,6 +1226,14 @@
     "alt": "A typical day on Foster St."
   },
   {
+    "id": "paso-robles",
+    "date": "Fall 2026",
+    "title": "Paso Robles",
+    "caption": "Paso Robles",
+    "image": "/timeline/p4-01-paso-robles.webp",
+    "alt": "Nick with friends at night in Paso Robles"
+  },
+  {
     "id": "maine-family-trip",
     "date": "Fall 2026",
     "title": "Maine family trip",
@@ -1222,13 +1248,5 @@
     "caption": "Emma says yes to the dress!",
     "image": "/timeline/p3-24-yes-to-the-dress.webp",
     "alt": "Emma says yes to the dress!"
-  },
-  {
-    "id": "paso-robles",
-    "date": "Fall 2026",
-    "title": "Paso Robles",
-    "caption": "Paso Robles",
-    "image": "/timeline/p4-01-paso-robles.webp",
-    "alt": "Nick with friends at night in Paso Robles"
   }
 ]
