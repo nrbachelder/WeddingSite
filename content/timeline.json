@@ -137,6 +137,14 @@
     "alt": "Emma’s freshman year dorm at Bard - Did Mel take this?"
   },
   {
+    "id": "bard-s-cover-girls",
+    "date": "Summer 2018",
+    "title": "Bard's cover girls",
+    "caption": "Emma, Bri & Mel become the cover of Bard’s website!",
+    "image": "/timeline/p3-10-bard-s-cover-girls.webp",
+    "alt": "Emma, Bri & Mel become the cover of Bard’s website!"
+  },
+  {
     "id": "kayaking-in-york",
     "date": "2018",
     "title": "Kayaking in York",
@@ -249,6 +257,14 @@
     "featured": 12
   },
   {
+    "id": "four-year-roommates",
+    "date": "Fall 2020",
+    "title": "Four-year roommates",
+    "caption": "Emma & Mel, roommates for 4 years at Bard!",
+    "image": "/timeline/p3-19-four-year-roommates.webp",
+    "alt": "Emma & Mel, roommates for 4 years at Bard!"
+  },
+  {
     "id": "nc-beach",
     "date": "2020",
     "title": "NC beach",
@@ -303,6 +319,22 @@
     "alt": "Emma at Bard with the girls!"
   },
   {
+    "id": "emma-mel-bri",
+    "date": "Spring 2021",
+    "title": "Emma, Mel & Bri",
+    "caption": "Emma, Mel & Bri at Bard",
+    "image": "/timeline/p3-11-emma-mel-bri.webp",
+    "alt": "Emma, Mel & Bri at Bard"
+  },
+  {
+    "id": "junior-year-dorm",
+    "date": "Spring 2021",
+    "title": "Junior year dorm",
+    "caption": "Emma in her junior year dorm room at Bard",
+    "image": "/timeline/p3-18-junior-year-dorm.webp",
+    "alt": "Emma in her junior year dorm room at Bard"
+  },
+  {
     "id": "nick-s-21st-birthday",
     "date": "Summer 2021",
     "title": "Nick's 21st birthday",
@@ -347,6 +379,14 @@
     "alt": "Emma visits Nick in SB - from the deck of 65"
   },
   {
+    "id": "halloween-in-sb",
+    "date": "Fall 2021",
+    "title": "Halloween in SB",
+    "caption": "Emma & Nick, Halloween in Santa Barbara",
+    "image": "/timeline/p3-12-halloween-in-sb.webp",
+    "alt": "Emma & Nick, Halloween in Santa Barbara"
+  },
+  {
     "id": "mel-visits-nc",
     "date": "Winter 2021",
     "title": "Mel visits NC",
@@ -364,6 +404,14 @@
     "alt": "Spring break trip in SF"
   },
   {
+    "id": "senior-year-at-bard",
+    "date": "Spring 2022",
+    "title": "Senior year at Bard",
+    "caption": "Emma, Mel & Bri, senior year at Bard!",
+    "image": "/timeline/p3-13-senior-year-at-bard.webp",
+    "alt": "Emma, Mel & Bri, senior year at Bard!"
+  },
+  {
     "id": "emma-s-graduation-weekend",
     "date": "Spring 2022",
     "title": "Graduation weekend",
@@ -378,6 +426,14 @@
     "caption": "Emma graduates from Bard College",
     "image": "/timeline/32-emma-graduates-bard.webp",
     "alt": "Emma graduates from Bard College"
+  },
+  {
+    "id": "emma-mel",
+    "date": "Spring 2022",
+    "title": "Emma & Mel",
+    "caption": "Emma & Mel after Bard graduation",
+    "image": "/timeline/p3-07-emma-mel.webp",
+    "alt": "Emma & Mel after Bard graduation"
   },
   {
     "id": "moving-emma-to-durham",
@@ -423,6 +479,14 @@
     "focal": "50% 35%",
     "alt": "Nick graduates from UCSB",
     "featured": 8
+  },
+  {
+    "id": "graduation-day-at-ucsb",
+    "date": "Summer 2022",
+    "title": "Graduation day at UCSB",
+    "caption": "Nick’s graduation from UCSB!",
+    "image": "/timeline/p3-16-graduation-day-at-ucsb.webp",
+    "alt": "Nick’s graduation from UCSB!"
   },
   {
     "id": "last-night-in-sb",
@@ -770,6 +834,14 @@
     "alt": "Nick runs a marathon in San Diego!"
   },
   {
+    "id": "marathon-trackers",
+    "date": "Summer 2024",
+    "title": "Marathon trackers",
+    "caption": "Emma & Ivan tracking Nick’s marathon",
+    "image": "/timeline/p3-03-marathon-trackers.webp",
+    "alt": "Emma & Ivan tracking Nick’s marathon"
+  },
+  {
     "id": "declan-visits",
     "date": "2024",
     "title": "Declan visits",
@@ -786,6 +858,14 @@
     "image": "/timeline/60-the-pepper-incident.webp",
     "focal": "50% 60%",
     "alt": "Real ones also know the pepper incident …"
+  },
+  {
+    "id": "bri-visits-durham",
+    "date": "Fall 2024",
+    "title": "Bri visits Durham",
+    "caption": "Bri visits Durham",
+    "image": "/timeline/p3-21-bri-visits-durham.webp",
+    "alt": "Bri visits Durham"
   },
   {
     "id": "christmas-at-the-carolina-inn",
@@ -821,6 +901,14 @@
     "alt": "Durham Bulls"
   },
   {
+    "id": "the-three-amigos",
+    "date": "Spring 2025",
+    "title": "The three amigos",
+    "caption": "The three amigos!",
+    "image": "/timeline/p3-04-the-three-amigos.webp",
+    "alt": "The three amigos!"
+  },
+  {
     "id": "beer-garden-gig",
     "date": "2025",
     "title": "Beer garden gig",
@@ -854,6 +942,30 @@
     "alt": "Bryce’s wedding with Noah and Stacia!"
   },
   {
+    "id": "hot-tub-time",
+    "date": "Summer 2025",
+    "title": "Hot tub time",
+    "caption": "Boys only hot tub time!",
+    "image": "/timeline/p3-05-hot-tub-time.webp",
+    "alt": "Boys only hot tub time!"
+  },
+  {
+    "id": "meditation-gardens",
+    "date": "Summer 2025",
+    "title": "Meditation gardens",
+    "caption": "Nick at the meditation gardens in San Diego…",
+    "image": "/timeline/p3-06-meditation-gardens.webp",
+    "alt": "Nick at the meditation gardens in San Diego…"
+  },
+  {
+    "id": "amalfi",
+    "date": "Summer 2025",
+    "title": "Amalfi",
+    "caption": "Dinner at our favorite, Amalfi, in San Diego!",
+    "image": "/timeline/p3-09-amalfi.webp",
+    "alt": "Dinner at our favorite, Amalfi, in San Diego!"
+  },
+  {
     "id": "italy",
     "date": "Fall 2025",
     "title": "Italy",
@@ -862,6 +974,62 @@
     "focal": "50% 75%",
     "alt": "Fam trip to Italy!",
     "featured": 3
+  },
+  {
+    "id": "ivan-in-italy",
+    "date": "Fall 2025",
+    "title": "Ivan in Italy",
+    "caption": "Vacation Ivan in Italy",
+    "image": "/timeline/p3-02-ivan-in-italy.webp",
+    "alt": "Vacation Ivan in Italy"
+  },
+  {
+    "id": "italy-with-the-fam",
+    "date": "Fall 2025",
+    "title": "Italy with the fam",
+    "caption": "Italy trip with the fam!",
+    "image": "/timeline/p3-15-italy-with-the-fam.webp",
+    "alt": "Italy trip with the fam!"
+  },
+  {
+    "id": "duhita-visits",
+    "date": "Fall 2025",
+    "title": "Duhita visits",
+    "caption": "Duhita visits Durham & the girls go to a Duke Football game!",
+    "image": "/timeline/p3-22-duhita-visits.webp",
+    "alt": "Duhita visits Durham & the girls go to a Duke Football game!"
+  },
+  {
+    "id": "new-york-trip",
+    "date": "Fall 2025",
+    "title": "New York trip",
+    "caption": "New York Trip!",
+    "image": "/timeline/p3-27-new-york-trip.webp",
+    "alt": "New York Trip!"
+  },
+  {
+    "id": "bachelder-thanksgiving",
+    "date": "Fall 2025",
+    "title": "Bachelder Thanksgiving",
+    "caption": "Bachelder Thanksgiving",
+    "image": "/timeline/p3-01-bachelder-thanksgiving.webp",
+    "alt": "Bachelder Thanksgiving"
+  },
+  {
+    "id": "d-street-tacos",
+    "date": "Winter 2025",
+    "title": "D Street tacos",
+    "caption": "D street tacos!",
+    "image": "/timeline/p3-08-d-street-tacos.webp",
+    "alt": "D street tacos!"
+  },
+  {
+    "id": "mel-rese",
+    "date": "Winter 2025",
+    "title": "Mel & Rese",
+    "caption": "Mel & Rese! Emma’s best friends become roommates <3",
+    "image": "/timeline/p3-20-mel-rese.webp",
+    "alt": "Mel & Rese! Emma’s best friends become roommates <3"
   },
   {
     "id": "christmas",
@@ -945,6 +1113,30 @@
     "featured": 2
   },
   {
+    "id": "bard-reunion",
+    "date": "Spring 2026",
+    "title": "Bard reunion",
+    "caption": "Bard reunion!",
+    "image": "/timeline/p3-17-bard-reunion.webp",
+    "alt": "Bard reunion!"
+  },
+  {
+    "id": "three-generations",
+    "date": "Spring 2026",
+    "title": "Three generations",
+    "caption": "Three generations!",
+    "image": "/timeline/p3-26-three-generations.webp",
+    "alt": "Three generations!"
+  },
+  {
+    "id": "twins",
+    "date": "Spring 2026",
+    "title": "Twins!",
+    "caption": "Twins on Emma’s 26th birthday!",
+    "image": "/timeline/p3-29-twins.webp",
+    "alt": "Twins on Emma’s 26th birthday!"
+  },
+  {
     "id": "east-campus-runs",
     "date": "2026",
     "title": "East Campus runs",
@@ -1014,6 +1206,14 @@
     "alt": "We play with our band about once a month!"
   },
   {
+    "id": "poolside-summers",
+    "date": "Summer 2026",
+    "title": "Poolside summers",
+    "caption": "Poolside summers in Chapel Hill!",
+    "image": "/timeline/p3-28-poolside-summers.webp",
+    "alt": "Poolside summers in Chapel Hill!"
+  },
+  {
     "id": "foster-st",
     "date": "Fall 2026",
     "title": "Foster St.",
@@ -1021,5 +1221,37 @@
     "image": "/timeline/67-foster-st.webp",
     "focal": "50% 60%",
     "alt": "A typical day on Foster St."
+  },
+  {
+    "id": "maine-family-trip",
+    "date": "Fall 2026",
+    "title": "Maine family trip",
+    "caption": "Maine family trip!",
+    "image": "/timeline/p3-14-maine-family-trip.webp",
+    "alt": "Maine family trip!"
+  },
+  {
+    "id": "the-cardinal-procession",
+    "date": "Fall 2026",
+    "title": "The cardinal procession",
+    "caption": "The cardinal procession!",
+    "image": "/timeline/p3-23-the-cardinal-procession.webp",
+    "alt": "The cardinal procession!"
+  },
+  {
+    "id": "yes-to-the-dress",
+    "date": "Fall 2026",
+    "title": "Yes to the dress!",
+    "caption": "Emma says yes to the dress!",
+    "image": "/timeline/p3-24-yes-to-the-dress.webp",
+    "alt": "Emma says yes to the dress!"
+  },
+  {
+    "id": "atl-bestie-trip",
+    "date": "Fall 2026",
+    "title": "ATL bestie trip",
+    "caption": "Annual ATL bestie trip!",
+    "image": "/timeline/p3-25-atl-bestie-trip.webp",
+    "alt": "Annual ATL bestie trip!"
   }
 ]
