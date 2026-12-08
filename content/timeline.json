@@ -842,6 +842,15 @@
     "alt": "Emma & Ivan tracking Nick’s marathon"
   },
   {
+    "id": "stanley-cup",
+    "date": "Summer 2024",
+    "title": "Stanley Cup",
+    "caption": "Nick at the Stanley Cup watch party with David",
+    "image": "/timeline/p4-02-stanley-cup.webp",
+    "focal": "50% 65%",
+    "alt": "Nick at the Stanley Cup watch party with David"
+  },
+  {
     "id": "declan-visits",
     "date": "2024",
     "title": "Declan visits",
@@ -1105,6 +1114,14 @@
     "alt": "Three generations!"
   },
   {
+    "id": "skiing",
+    "date": "Spring 2026",
+    "title": "Skiing",
+    "caption": "Nick and his brother Eric skiing at Killington",
+    "image": "/timeline/p4-03-skiing.webp",
+    "alt": "Nick and his brother Eric skiing at Killington"
+  },
+  {
     "id": "the-cardinal-procession",
     "date": "2026",
     "title": "The cardinal procession",
@@ -1205,5 +1222,13 @@
     "caption": "Emma says yes to the dress!",
     "image": "/timeline/p3-24-yes-to-the-dress.webp",
     "alt": "Emma says yes to the dress!"
+  },
+  {
+    "id": "paso-robles",
+    "date": "Fall 2026",
+    "title": "Paso Robles",
+    "caption": "Paso Robles",
+    "image": "/timeline/p4-01-paso-robles.webp",
+    "alt": "Nick with friends at night in Paso Robles"
   }
 ]

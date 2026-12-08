@@ -48,3 +48,10 @@ next-env.d.ts
 /inspo_sites.txt
 /*.docx
 __pycache__/
+/*.HEIC
+/*.heic
+/*.jpg
+/*.jpeg
+/*.JPG
+/*.JPEG
+/*.png
