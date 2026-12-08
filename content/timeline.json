@@ -926,6 +926,14 @@
     "alt": "Gig at Durham Beer Garden"
   },
   {
+    "id": "cali-fam",
+    "date": "2025",
+    "title": "Cali fam",
+    "caption": "Cali fam",
+    "image": "/timeline/p4-07-cali-fam.webp",
+    "alt": "Nick and Emma with family in California"
+  },
+  {
     "id": "twins-at-eno-fest",
     "date": "Summer 2025",
     "title": "Twins at Eno Fest",
@@ -1044,6 +1052,15 @@
     "featured": 1
   },
   {
+    "id": "miami",
+    "date": "February 2026",
+    "title": "Miami",
+    "caption": "Miami engagement!",
+    "image": "/timeline/p2-17-miami.webp",
+    "focal": "50% 50%",
+    "alt": "Miami engagement!"
+  },
+  {
     "id": "miami-weekend",
     "date": "February 2026",
     "title": "Miami weekend",
@@ -1060,15 +1077,6 @@
     "image": "/timeline/p2-16-coloring-book.webp",
     "focal": "50% 55%",
     "alt": "Post-engagement coloring book"
-  },
-  {
-    "id": "miami",
-    "date": "February 2026",
-    "title": "Miami",
-    "caption": "Miami engagement!",
-    "image": "/timeline/p2-17-miami.webp",
-    "focal": "50% 50%",
-    "alt": "Miami engagement!"
   },
   {
     "id": "cvs-run",
