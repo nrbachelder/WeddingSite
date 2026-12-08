@@ -1042,15 +1042,6 @@
     "alt": "Nick and friends holding the cornhole trophy"
   },
   {
-    "id": "philly-with-duhi",
-    "date": "March 2026",
-    "title": "Philly with Duhi",
-    "caption": "Philly with Duhi!",
-    "image": "/timeline/p2-18-philly-with-duhi.webp",
-    "focal": "50% 55%",
-    "alt": "Philly with Duhi!"
-  },
-  {
     "id": "the-proposal",
     "date": "February 2026",
     "title": "The proposal",
@@ -1104,6 +1095,15 @@
     "image": "/timeline/p2-20-engagement-dinner.webp",
     "focal": "50% 60%",
     "alt": "Engagement dinner"
+  },
+  {
+    "id": "philly-with-duhi",
+    "date": "March 2026",
+    "title": "Philly with Duhi",
+    "caption": "Philly with Duhi!",
+    "image": "/timeline/p2-18-philly-with-duhi.webp",
+    "focal": "50% 55%",
+    "alt": "Philly with Duhi!"
   },
   {
     "id": "noah-stacia",
