@@ -860,14 +860,6 @@
     "alt": "Real ones also know the pepper incident …"
   },
   {
-    "id": "bri-visits-durham",
-    "date": "Fall 2024",
-    "title": "Bri visits Durham",
-    "caption": "Bri visits Durham",
-    "image": "/timeline/p3-21-bri-visits-durham.webp",
-    "alt": "Bri visits Durham"
-  },
-  {
     "id": "christmas-at-the-carolina-inn",
     "date": "Winter 2024",
     "title": "Carolina Inn Christmas",
@@ -976,14 +968,6 @@
     "featured": 3
   },
   {
-    "id": "ivan-in-italy",
-    "date": "Fall 2025",
-    "title": "Ivan in Italy",
-    "caption": "Vacation Ivan in Italy",
-    "image": "/timeline/p3-02-ivan-in-italy.webp",
-    "alt": "Vacation Ivan in Italy"
-  },
-  {
     "id": "italy-with-the-fam",
     "date": "Fall 2025",
     "title": "Italy with the fam",
@@ -1006,14 +990,6 @@
     "caption": "New York Trip!",
     "image": "/timeline/p3-27-new-york-trip.webp",
     "alt": "New York Trip!"
-  },
-  {
-    "id": "bachelder-thanksgiving",
-    "date": "Fall 2025",
-    "title": "Bachelder Thanksgiving",
-    "caption": "Bachelder Thanksgiving",
-    "image": "/timeline/p3-01-bachelder-thanksgiving.webp",
-    "alt": "Bachelder Thanksgiving"
   },
   {
     "id": "d-street-tacos",
@@ -1041,7 +1017,7 @@
   },
   {
     "id": "the-proposal",
-    "date": "Winter 2026",
+    "date": "February 2026",
     "title": "The proposal",
     "caption": "Celebrating our 9 year anniversary in Miami and Nick popped the question! Now we’re getting married and we want you to come!",
     "image": "/timeline/64-the-proposal.webp",
@@ -1051,7 +1027,7 @@
   },
   {
     "id": "miami-weekend",
-    "date": "Winter 2026",
+    "date": "February 2026",
     "title": "Miami weekend",
     "caption": "More from our perfect weekend in Miami!",
     "image": "/timeline/65-miami-weekend.webp",
@@ -1106,7 +1082,7 @@
   {
     "id": "noah-stacia",
     "date": "April 2026",
-    "title": "Noah & Stacia",
+    "title": "Wedding!",
     "caption": "Noah & Stacia’s wedding",
     "image": "/timeline/p2-15-noah-stacia.webp",
     "alt": "Noah & Stacia’s wedding",
@@ -1129,12 +1105,20 @@
     "alt": "Three generations!"
   },
   {
-    "id": "twins",
-    "date": "Spring 2026",
-    "title": "Twins!",
-    "caption": "Twins on Emma’s 26th birthday!",
-    "image": "/timeline/p3-29-twins.webp",
-    "alt": "Twins on Emma’s 26th birthday!"
+    "id": "the-cardinal-procession",
+    "date": "2026",
+    "title": "The cardinal procession",
+    "caption": "The cardinal procession!",
+    "image": "/timeline/p3-23-the-cardinal-procession.webp",
+    "alt": "The cardinal procession!"
+  },
+  {
+    "id": "atl-bestie-trip",
+    "date": "2026",
+    "title": "ATL bestie trip",
+    "caption": "Annual ATL bestie trip!",
+    "image": "/timeline/p3-25-atl-bestie-trip.webp",
+    "alt": "Annual ATL bestie trip!"
   },
   {
     "id": "east-campus-runs",
@@ -1152,14 +1136,6 @@
     "caption": "Duke football with Mike",
     "image": "/timeline/p2-09-duke-football.webp",
     "alt": "Duke football with Mike"
-  },
-  {
-    "id": "weekly-runs",
-    "date": "2026",
-    "title": "Weekly runs",
-    "caption": "Weekly runs together!",
-    "image": "/timeline/68-weekly-runs.webp",
-    "alt": "Weekly runs together!"
   },
   {
     "id": "trip-to-la",
@@ -1206,14 +1182,6 @@
     "alt": "We play with our band about once a month!"
   },
   {
-    "id": "poolside-summers",
-    "date": "Summer 2026",
-    "title": "Poolside summers",
-    "caption": "Poolside summers in Chapel Hill!",
-    "image": "/timeline/p3-28-poolside-summers.webp",
-    "alt": "Poolside summers in Chapel Hill!"
-  },
-  {
     "id": "foster-st",
     "date": "Fall 2026",
     "title": "Foster St.",
@@ -1231,27 +1199,11 @@
     "alt": "Maine family trip!"
   },
   {
-    "id": "the-cardinal-procession",
-    "date": "Fall 2026",
-    "title": "The cardinal procession",
-    "caption": "The cardinal procession!",
-    "image": "/timeline/p3-23-the-cardinal-procession.webp",
-    "alt": "The cardinal procession!"
-  },
-  {
     "id": "yes-to-the-dress",
     "date": "Fall 2026",
     "title": "Yes to the dress!",
     "caption": "Emma says yes to the dress!",
     "image": "/timeline/p3-24-yes-to-the-dress.webp",
     "alt": "Emma says yes to the dress!"
-  },
-  {
-    "id": "atl-bestie-trip",
-    "date": "Fall 2026",
-    "title": "ATL bestie trip",
-    "caption": "Annual ATL bestie trip!",
-    "image": "/timeline/p3-25-atl-bestie-trip.webp",
-    "alt": "Annual ATL bestie trip!"
   }
 ]
