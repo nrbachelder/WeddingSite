@@ -842,15 +842,6 @@
     "alt": "Emma & Ivan tracking Nick’s marathon"
   },
   {
-    "id": "stanley-cup",
-    "date": "Summer 2024",
-    "title": "Stanley Cup",
-    "caption": "Nick at the Stanley Cup watch party with David",
-    "image": "/timeline/p4-02-stanley-cup.webp",
-    "focal": "50% 65%",
-    "alt": "Nick at the Stanley Cup watch party with David"
-  },
-  {
     "id": "declan-visits",
     "date": "2024",
     "title": "Declan visits",
@@ -1223,6 +1214,15 @@
     "caption": "We play with our band about once a month!",
     "image": "/timeline/66-band-nights.webp",
     "alt": "We play with our band about once a month!"
+  },
+  {
+    "id": "stanley-cup",
+    "date": "Summer 2026",
+    "title": "Stanley Cup",
+    "caption": "Nick at the Stanley Cup watch party with David",
+    "image": "/timeline/p4-02-stanley-cup.webp",
+    "focal": "50% 65%",
+    "alt": "Nick at the Stanley Cup watch party with David"
   },
   {
     "id": "foster-st",
