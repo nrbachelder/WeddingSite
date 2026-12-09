@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Josefin_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import TabNav from "@/components/TabNav";
 import { coupleFullNames, coupleNames, site } from "@/content/site";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <main className="pb-20">{children}</main>
         <footer className="pb-10 text-center font-serif italic text-muted">With love, {coupleFullNames}</footer>
+        <Analytics />
       </body>
     </html>
   );
